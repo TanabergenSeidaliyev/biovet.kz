@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ивомек — ТОО НПЦ «БиоВет» ветеринарлық препараты. Қолданылуы, сипаттамасы, бағасы және тапсырыс беру.">
+    <title data-i18n="p1_meta_title">Ивомек — ТОО НПЦ «БиоВет»</title>
+
+    <!-- Негізгі стильдер файлы -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./favicon.ico" sizes="any">
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER (index.html-мен бірдей)
+    ========================== -->
+    <header class="header">
+        <div class="container header__inner">
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <div class="logo__icon">
+                    <img src="images/logo1.png" alt="логотип ТОО НПЦ БиоВет">
+                </div>
+                <div class="logo__text">
+                    <strong data-i18n="meta_title">ТОО НПЦ «БиоВет»</strong>
+                    <span data-i18n="logo_subtitle">Качество. Надёжность. Развитие.</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="navigation">
+                <a href="index.html#home" class="navigation__link" data-i18n="nav_home">Главная</a>
+                <a href="index.html#about" class="navigation__link" data-i18n="nav_about">О компании</a>
+                <a href="index.html#products" class="navigation__link active" data-i18n="nav_products">Продукция</a>
+                <a href="index.html#certificates" class="navigation__link" data-i18n="nav_certificates">Сертификаты</a>
+                <a href="index.html#news" class="navigation__link" data-i18n="nav_news">Новости</a>
+                <a href="index.html#contacts" class="navigation__link" data-i18n="nav_contacts">Контакты</a>
+            </nav>
+
+            <!-- Lang Switcher & Header button -->
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="lang-switcher">
+                    <button id="btn-kk" onclick="changeLanguage('kk')" class="active">KZ</button>
+                    <button id="btn-ru" onclick="changeLanguage('ru')">RU</button>
+                </div>
+
+                <a href="index.html#contacts" class="header__button" data-i18n="header_btn">
+                    Оставить заявку
+                </a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <!-- =========================
+         MOBILE NAVIGATION
+    ========================== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html#home" data-i18n="nav_home">Главная</a>
+        <a href="index.html#about" data-i18n="nav_about">О компании</a>
+        <a href="index.html#products" data-i18n="nav_products">Продукция</a>
+        <a href="index.html#certificates" data-i18n="nav_certificates">Сертификаты</a>
+        <a href="index.html#news" data-i18n="nav_news">Новости</a>
+        <a href="index.html#contacts" data-i18n="nav_contacts">Контакты</a>
+        <a href="index.html#contacts" class="mobile-menu__button" data-i18n="header_btn">Оставить заявку</a>
+    </div>
+
+    <!-- =========================
+         PRODUCT DETAIL SECTION
+    ========================== -->
+    <main class="section" style="padding-top: 120px; padding-bottom: 80px;">
+        <div class="container">
+
+            <!-- Навигациялық жол (Артқа қайту) -->
+            <div style="margin-bottom: 30px; font-size: 14px; color: #64748b;">
+                <a href="index.html" style="color: #16a34a; text-decoration: none;" data-i18n="nav_home">Главная</a> 
+                <span style="margin: 0 8px;">/</span>
+                <a href="index.html#products" style="color: #16a34a; text-decoration: none;" data-i18n="nav_products">Продукция</a> 
+                <span style="margin: 0 8px;">/</span>
+                <span data-i18n="p1_title">Ивомек</span>
+            </div>
+
+            <!-- Негізгі өнім блогы -->
+            <div class="product-single" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;">
+                
+                <!-- Сол жағы: Сурет -->
+                <div class="product-single__image" style="position: relative; border-radius: 12px; overflow: hidden; background: #f8fafc; max-height: 450px;">
+                    <span class="product-card__badge" data-i18n="in_stock" style="position: absolute; top: 15px; left: 15px;">В наличии</span>
+                    <img src="images/ivomek.jpg" alt="Ивомек" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+
+                <!-- Оң жағы: Сипаттамасы мен Бағасы -->
+                <div class="product-single__info" style="display: flex; flex-direction: column;">
+                    <span class="section-header__subtitle" style="margin-bottom: 8px;">ВЕТЕРИНАРНЫЙ ПРЕПАРАТ</span>
+                    <h1 style="font-size: 32px; margin-bottom: 15px; color: #0f172a;" data-i18n="p1_title">Ивомек</h1>
+
+                    <!-- Баға блогы -->
+                    <div style="background: #f8fafc; padding: 15px 20px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #e2e8f0; display: inline-block;">
+                        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                            <span style="font-size: 12px; color: #64748b; text-transform: uppercase; font-weight: 700;" data-i18n="price_label">Цена</span>
+                            <span style="font-size: 12px; color: #64748b;" data-i18n="per_vial">(за 1 флакон)</span>
+                        </div>
+                        <div style="font-size: 28px; font-weight: 800; color: #16a34a;">4 500 ₸</div>
+                    </div>
+
+                    <!-- Толық сипаттама -->
+                    <h3 style="font-size: 18px; margin-bottom: 10px; color: #1e293b;">Описание и применение:</h3>
+                    <p style="color: #475569; line-height: 1.7; margin-bottom: 20px; font-size: 15px;" data-i18n="p1_desc">
+                        Ивомек представляет собой прозрачную вязкую жидкость без цвета, без запаха, сладковата на вкус, содержащую в своем составе ивермектин. Препарат предназначен для лечения и профилактики паразитарных болезней у крупного рогатого скота, овец, коз, оленей, верблюдов и свиней от нематод желудочно-кишечного тракта и легких, личинок подкожных, носоглоточных, желудочных оводов, вшей, кровососок и саркоптоидных клещей. Использование препарата экономически выгодно, не вызывает стресса у животных и безопасно для окружающей среды.
+                    </p>
+
+                    <!-- Артықшылықтары -->
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="font-size: 16px; margin-bottom: 10px; color: #1e293b;">Основные преимущества:</h4>
+                        <ul style="color: #475569; padding-left: 20px; line-height: 1.8; font-size: 14px; list-style-type: disc;">
+                            <li>Широкий спектр противопаразитарного действия;</li>
+                            <li>Экономическая выгода при обработке поголовья;</li>
+                            <li>Не вызывает стресса у животных при введении;</li>
+                            <li>Безопасен для окружающей среды.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Батырмалар -->
+                    <div style="margin-top: auto; display: flex; gap: 15px; flex-wrap: wrap;">
+                        <a href="index.html#contacts" onclick="localStorage.setItem('selectedProduct', 'ivomek')" class="button button--primary" style="padding: 14px 32px; font-size: 16px;" data-i18n="order">
+                            Заказать препарат
+                        </a>
+                        <a href="index.html#products" class="button button--outline" style="padding: 14px 24px; font-size: 16px;">
+                            ← Назад к каталогу
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- =========================
+         FOOTER (index.html-мен бірдей)
+    ========================== -->
+    <footer class="footer">
+        <div class="container footer__top">
+            <div class="footer__company">
+                <a href="index.html" class="logo logo--footer">
+                    <div class="logo__icon">
+                        <img src="images/logo1.png" alt="логотип">
+                    </div>
+                    <div class="logo__text">
+                        <strong>ТОО НПЦ «БиоВет»</strong>
+                        <span data-i18n="logo_subtitle">Качество. Надёжность. Развитие.</span>
+                    </div>
+                </a>
+                <p data-i18n="footer_about">
+                    Современное производственное предприятие с высоким уровнем качества.
+                </p>
+            </div>
+
+            <div class="footer__column">
+                <h3 data-i18n="footer_col1_title">Компания</h3>
+                <a href="index.html#about" data-i18n="nav_about">О компании</a>
+                <a href="index.html#certificates" data-i18n="nav_certificates">Сертификаты</a>
+                <a href="index.html#news" data-i18n="nav_news">Новости</a>
+            </div>
+
+            <div class="footer__column">
+                <h3 data-i18n="footer_col2_title">Продукция</h3>
+                <a href="ivomek.html">Ивомек</a>
+                <a href="index.html#products">Ивергель</a>
+                <a href="index.html#products">Кетозол</a>
+                <a href="index.html#products">Левотетрин</a>
+                <a href="index.html#products">Феназол</a>
+                <a href="index.html#products">Глак</a>
+                <a href="index.html#products">Офтальмовет</a>
+                <a href="index.html#products">Туберкулин</a>
+            </div>
+
+            <div class="footer__column">
+                <h3 data-i18n="footer_col3_title">Контакты</h3>
+                <a href="tel:+77012184040">+7 (701) 218-40-40</a>
+                <a href="mailto:biovet.kaz@mail.ru">biovet.kaz@mail.ru</a>
+                <span data-i18n="cont_address_val">
+                    Казахстан г. Алматы, Алмалинский р/н, ул. Карасай Батыра 191 литер «А»
+                </span>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <div class="container">
+                <p data-i18n="footer_rights">© 2026 ТОО НПЦ «БиоВет». Все права защищены.</p>
+                <a href="#" data-i18n="footer_policy">Политика конфиденциальности</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
