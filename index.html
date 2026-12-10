@@ -895,7 +895,7 @@
                 <div class="news__grid">
 
                     <article class="news-card">
-                        <img src="images/news-1.jpg" alt="Расширение производственных мощностей">
+                        <img src="images/news-5.jpg" alt="Расширение производственных мощностей">
                         <div class="news-card__content">
                             <time datetime="2026-09-20">20.09.2026</time>
                             <h3 data-i18n="news_1_title">
@@ -906,7 +906,7 @@
                     </article>
 
                     <article class="news-card">
-                        <img src="images/newapparates.png" alt="Новое оборудование на производстве">
+                        <img src="images/news-3.jpg" alt="Новое оборудование на производстве">
                         <div class="news-card__content">
                             <time datetime="2026-09-10">10.09.2026</time>
                             <h3 data-i18n="news_2_title">
@@ -936,18 +936,35 @@
                 <div class="modal__overlay" id="closeNewsOverlay"></div>
                 <div class="modal__content">
                     <button type="button" class="modal__close" id="closeNewsModal" aria-label="Закрыть">&times;</button>
-                    <time id="newsModalDate"
-                        style="display: block; font-size: 13px; color: #64748b; margin-bottom: 8px;"></time>
-                    <h2 id="newsModalTitle" style="margin-bottom: 16px;"></h2>
+                    <time class="news-modal__date" id="newsModalDate"></time>
+                    <h2 class="news-modal__title" id="newsModalTitle"></h2>
+
                     <div class="modal__body">
-                        <img id="newsModalImage" src="" alt=""
-                            style="width: 100%; max-height: 260px; object-fit: cover; border-radius: 10px; margin-bottom: 16px;">
-                        <p id="newsModalBody" style="line-height: 1.7; margin-bottom: 24px;"></p>
+                        <!-- Бірнеше сурет (2–3 сурет) шығатын галерея -->
+                        <div class="news-modal__gallery" id="newsModalGallery">
+                            <img class="news-modal-img" src="" alt="">
+                            <img class="news-modal-img" src="" alt="">
+                            <img class="news-modal-img" src="" alt="">
+                        </div>
+
+                        <p class="news-modal__body" id="newsModalBody"></p>
+
                         <a href="#contacts" id="newsModalContactBtn" class="button button--primary"
                             data-i18n="news_modal_contact_btn">
                             Связаться
                         </a>
                     </div>
+                </div>
+            </div>
+
+            <!-- Суретті үлкейтіп көрсететін лайтбокс -->
+            <div class="modal" id="lightboxModal" aria-hidden="true">
+                <div class="modal__overlay" id="closeLightboxOverlay"></div>
+                <div class="modal__content">
+                    <button type="button" class="modal__close" id="closeLightboxModal"
+                        aria-label="Закрыть">&times;</button>
+                    <img id="lightboxImage" src="" alt="">
+                    <p id="lightboxCaption"></p>
                 </div>
             </div>
 
@@ -1191,7 +1208,6 @@
         </div>
 
     </footer>
-
 
 
 

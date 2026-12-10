@@ -462,12 +462,10 @@ select {
     inset: 0;
     z-index: 1;
     background:
-        linear-gradient(
-            90deg,
+        linear-gradient(90deg,
             rgba(5, 24, 39, 0.75) 0%,
             rgba(5, 24, 39, 0.55) 42%,
-            rgba(5, 24, 39, 0.10) 100%
-        );
+            rgba(5, 24, 39, 0.10) 100%);
 }
 
 .hero__content {
@@ -800,7 +798,6 @@ select {
     border: 1px solid var(--border);
 }
 
-/* Жоғарғы 2 бағанды бөлік */
 .product-single__top {
     display: grid;
     grid-template-columns: minmax(280px, 420px) 1fr;
@@ -808,7 +805,6 @@ select {
     align-items: start;
 }
 
-/* Сол жақ: Сурет + Баға */
 .product-single__media {
     display: flex;
     flex-direction: column;
@@ -836,7 +832,6 @@ select {
     object-fit: cover;
 }
 
-/* Баға блогы */
 .product-price-box {
     background: var(--light);
     padding: 16px 20px;
@@ -871,7 +866,6 @@ select {
     color: var(--dark);
 }
 
-/* Оң жақ: Ветпрепарат + Атауы + Артықшылықтар + Батырмалар */
 .product-single__summary {
     display: flex;
     flex-direction: column;
@@ -912,7 +906,6 @@ select {
     flex-wrap: wrap;
 }
 
-/* Тапсырыс батырмасы — жасыл */
 .product-single__btn-order {
     background-color: var(--success);
     color: var(--white);
@@ -923,7 +916,6 @@ select {
     color: var(--white);
 }
 
-/* Каталогқа қайту батырмасы — ақ фонда анық көрінуі үшін */
 .product-page .button--outline {
     color: var(--dark);
     border-color: var(--border);
@@ -934,7 +926,6 @@ select {
     background: var(--light);
 }
 
-/* Төменгі бөлік: Толық енге жайылған сипаттама */
 .product-single__full-desc {
     width: 100%;
     margin-top: 32px;
@@ -996,7 +987,7 @@ select {
     line-height: 1.15;
 }
 
-.about__content > p {
+.about__content>p {
     margin-bottom: 15px;
 
     color: var(--text);
@@ -1161,7 +1152,7 @@ select {
     border: 1px solid var(--border);
 }
 
-.news-card > img {
+.news-card>img {
     height: 230px;
 
     object-fit: cover;
@@ -1193,6 +1184,35 @@ select {
     font-weight: 700;
 }
 
+.news-card__thumbs {
+    display: grid;
+    gap: 4px;
+    height: 230px;
+    width: 100%;
+    overflow: hidden;
+    background: var(--light);
+    padding: 4px;
+}
+
+.news-card__thumbs[data-count="1"] {
+    grid-template-columns: 1fr;
+}
+
+.news-card__thumbs[data-count="2"] {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.news-card__thumbs[data-count="3"] {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.news-card__thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
 
 /* =========================================================
    REQUEST CTA
@@ -1204,11 +1224,9 @@ select {
     padding: 70px 0;
 
     background:
-        linear-gradient(
-            100deg,
+        linear-gradient(100deg,
             #0b304b,
-            #126b9d
-        );
+            #126b9d);
 }
 
 .request__inner {
@@ -1439,57 +1457,152 @@ select {
     color: var(--white);
 }
 
+
+/* =========================================================
+   MODAL & LIGHTBOX (Қақтығыссыз бірыңғай стиль)
+========================================================= */
+
 .modal {
     position: fixed;
     inset: 0;
-    display: none;
+    z-index: 9999;
+    display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
     padding: 20px;
 }
 
 .modal.active {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
 }
 
 .modal__overlay {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.6);
+    background: rgba(16, 42, 67, 0.65);
     backdrop-filter: blur(3px);
+    z-index: 1;
 }
 
 .modal__content {
     position: relative;
     z-index: 2;
-    background: #ffffff;
-    border-radius: 16px;
-    max-width: 600px;
+    background: var(--white);
+    max-width: 650px;
     width: 100%;
-    max-height: 88vh;
+    max-height: 85vh;
     overflow-y: auto;
-    padding: 28px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    transform: translateY(16px);
+    transition: transform 0.25s ease;
+}
+
+.modal.active .modal__content {
+    transform: translateY(0);
 }
 
 .modal__close {
     position: absolute;
-    top: 14px;
-    right: 16px;
+    top: 15px;
+    right: 20px;
     width: 34px;
     height: 34px;
     border: none;
     border-radius: 50%;
     background: #f1f5f9;
-    color: #0f172a;
-    font-size: 22px;
+    font-size: 24px;
     line-height: 1;
+    color: var(--dark);
     cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .modal__close:hover {
     background: #e2e8f0;
+    color: var(--primary);
+}
+
+.modal__content h2 {
+    margin-bottom: 18px;
+    color: var(--dark);
+    font-size: 24px;
+    padding-right: 32px;
+}
+
+.modal__body p {
+    margin-bottom: 14px;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.news-modal__gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.news-modal-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: zoom-in;
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease;
+}
+
+.news-modal-img:hover {
+    transform: scale(1.02);
+}
+
+/* Лайтбокс әрқашан жаңалық модалкасының үстінде */
+#lightboxModal.modal {
+    z-index: 30000;
+}
+
+#lightboxModal .modal__overlay {
+    background: rgba(5, 16, 28, 0.88);
+    backdrop-filter: none;
+}
+
+#lightboxModal .modal__content,
+#lightboxModal.modal.active .modal__content {
+    max-width: 860px;
+    padding: 18px;
+    background: #0f172a;
+    text-align: center;
+    transform: none;
+}
+
+#lightboxModal .modal__close {
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
+}
+
+#lightboxImage {
+    max-width: 100%;
+    max-height: 75vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+#lightboxCaption {
+    color: #e2e8f0;
+    font-size: 14px;
+    margin-top: 12px;
 }
 
 
@@ -1678,11 +1791,9 @@ select {
 
     .hero__overlay {
         background:
-            linear-gradient(
-                90deg,
+            linear-gradient(90deg,
                 rgba(5, 24, 39, 0.94),
-                rgba(5, 24, 39, 0.70)
-            );
+                rgba(5, 24, 39, 0.70));
     }
 
     .hero__text {
@@ -1916,84 +2027,4 @@ select {
     .request-form {
         padding: 20px;
     }
-}
-
-
-/* =========================================================
-   MODAL (Модальды терезе)
-========================================================= */
-
-.modal {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-    padding: 20px;
-}
-
-.modal.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.modal__overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(16, 42, 67, 0.65);
-    backdrop-filter: blur(3px);
-}
-
-.modal__content {
-    position: relative;
-    z-index: 1;
-    background: var(--white, #ffffff);
-    max-width: 650px;
-    width: 100%;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 35px;
-    border-radius: var(--radius, 12px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-    transform: translateY(20px);
-    transition: transform 0.3s ease;
-}
-
-.modal.active .modal__content {
-    transform: translateY(0);
-}
-
-.modal__close {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    background: none;
-    border: none;
-    font-size: 32px;
-    line-height: 1;
-    color: var(--text, #555);
-    cursor: pointer;
-    transition: color 0.2s ease;
-}
-
-.modal__close:hover {
-    color: var(--primary, #0066cc);
-}
-
-.modal__content h2 {
-    margin-bottom: 18px;
-    color: var(--dark, #102a43);
-    font-size: 24px;
-    padding-right: 25px;
-}
-
-.modal__body p {
-    margin-bottom: 14px;
-    color: var(--text, #334e68);
-    font-size: 15px;
-    line-height: 1.6;
 }

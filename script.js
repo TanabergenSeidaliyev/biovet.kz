@@ -11,6 +11,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
+    let activeNewsId = null;
+    const newsModal = document.getElementById("newsModal");
+    const aboutModal = document.getElementById("aboutModal");
+    const lightboxModal = document.getElementById("lightboxModal");
+
     // Тілді ауыстыру функциясы
     window.changeLanguage = function (lang) {
         const elements = document.querySelectorAll('[data-i18n]');
@@ -37,6 +42,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Жылды қайта жаңарту
         updateFooterYear(lang);
+
+        // Ашық тұрған жаңалық модалкасының мәтінін де жаңарту
+        if (activeNewsId && newsModal && newsModal.classList.contains("active")) {
+            renderNewsModalContent(activeNewsId);
+        }
     };
 
     function updateFooterYear(lang) {
@@ -62,7 +72,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const checkboxes = document.querySelectorAll('input[name="products"]');
         checkboxes.forEach(cb => {
             if (cb.value === productValue) {
-                cb.checked = true; // Сәйкес келген өнімді белгілеу
+                cb.checked = true;
             }
         });
     };
@@ -101,17 +111,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    /* ESC — MOBILE MENU CLOSE */
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-            if (mobileMenu && mobileMenu.classList.contains("active")) {
-                mobileMenu.classList.remove("active");
-                mobileMenuButton.textContent = "☰";
-                mobileMenuButton.setAttribute("aria-expanded", "false");
-            }
-        }
-    });
-
     /* =====================================================
        ACTIVE NAVIGATION
     ===================================================== */
@@ -140,36 +139,231 @@ document.addEventListener("DOMContentLoaded", async () => {
     window.addEventListener("scroll", updateActiveNavigation);
     updateActiveNavigation();
 
-
     /* =====================================================
        ABOUT MODAL (Компания туралы модальды терезе)
     ===================================================== */
-    const aboutModal = document.getElementById('aboutModal');
     const openAboutBtn = document.getElementById('openAboutModal');
     const closeAboutBtn = document.getElementById('closeAboutModal');
     const closeAboutOverlay = document.getElementById('closeAboutOverlay');
+
+    function closeAboutModal() {
+        if (!aboutModal) return;
+        aboutModal.classList.remove('active');
+        aboutModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
 
     if (aboutModal && openAboutBtn) {
         openAboutBtn.addEventListener('click', (e) => {
             e.preventDefault();
             aboutModal.classList.add('active');
+            aboutModal.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
         });
 
-        const closeModal = () => {
-            aboutModal.classList.remove('active');
-            document.body.style.overflow = '';
-        };
+        closeAboutBtn?.addEventListener('click', closeAboutModal);
+        closeAboutOverlay?.addEventListener('click', closeAboutModal);
+    }
 
-        closeAboutBtn?.addEventListener('click', closeModal);
-        closeAboutOverlay?.addEventListener('click', closeModal);
+    /* =====================================================
+       NEWS MODAL (Жаңалықтар модальды терезесі — бірнеше суретпен)
+    ===================================================== */
+    const newsData = {
+        news_1: {
+            date: "20.09.2026",
+            images: [
+                "images/news-5.jpg",
+                "images/news-4.jpg"
+            ],
+            titleKey: "news_1_title",
+            bodyKey: "news_1_body"
+        },
+        news_2: {
+            date: "10.09.2026",
+            images: [
+                "images/news-3.jpg",
+                "images/news-2.jpg",
+                "images/news-1.jpg"
+            ],
+            titleKey: "news_2_title",
+            bodyKey: "news_2_body"
+        },
+        news_3: {
+            date: "01.09.2026",
+            images: [
+                "images/oxytetravet.jpg",
+                "images/ivomek.jpg"
+            ],
+            titleKey: "news_3_title",
+            bodyKey: "news_3_body"
+        }
+    };
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && aboutModal.classList.contains('active')) {
-                closeModal();
+    function renderNewsCardThumbnails() {
+        const newsCards = document.querySelectorAll("#news .news-card");
+
+        newsCards.forEach((card, index) => {
+            const newsId = `news_${index + 1}`;
+            const item = newsData[newsId];
+            if (!item || !Array.isArray(item.images) || item.images.length === 0) return;
+
+            const existingImg = card.querySelector(":scope > img");
+            const existingThumbs = card.querySelector(".news-card__thumbs");
+            if (existingThumbs) existingThumbs.remove();
+
+            const thumbsContainer = document.createElement("div");
+            thumbsContainer.className = "news-card__thumbs";
+            thumbsContainer.setAttribute("data-count", item.images.length);
+
+            item.images.forEach((src, imgIdx) => {
+                const thumbImg = document.createElement("img");
+                thumbImg.src = src;
+                thumbImg.alt = `Жаңалық ${index + 1} — сурет ${imgIdx + 1}`;
+                thumbImg.loading = "lazy";
+                thumbsContainer.appendChild(thumbImg);
+            });
+
+            if (existingImg) {
+                existingImg.replaceWith(thumbsContainer);
+            } else {
+                card.prepend(thumbsContainer);
             }
         });
     }
+
+    renderNewsCardThumbnails();
+
+    const closeNewsBtn = document.getElementById("closeNewsModal");
+    const closeNewsOverlay = document.getElementById("closeNewsOverlay");
+    const newsModalContactBtn = document.getElementById("newsModalContactBtn");
+
+    function renderNewsModalContent(newsId) {
+        const item = newsData[newsId];
+        if (!item || !translations) return;
+
+        const lang = localStorage.getItem("selectedLang") || "kk";
+        const dict = translations[lang] || translations["kk"] || translations["ru"] || {};
+
+        const titleEl = document.getElementById("newsModalTitle");
+        const dateEl = document.getElementById("newsModalDate");
+        const bodyEl = document.getElementById("newsModalBody");
+        const imgElements = document.querySelectorAll("#newsModalGallery .news-modal-img");
+
+        const titleText = dict[item.titleKey] || "";
+
+        if (titleEl) titleEl.textContent = titleText;
+        if (dateEl) dateEl.textContent = item.date;
+        if (bodyEl) bodyEl.textContent = dict[item.bodyKey] || "";
+
+        imgElements.forEach((imgEl, index) => {
+            const imgSrc = item.images && item.images[index];
+            if (imgSrc) {
+                imgEl.src = imgSrc;
+                imgEl.alt = `${titleText} — ${index + 1}`;
+                imgEl.style.display = "block";
+            } else {
+                imgEl.removeAttribute("src");
+                imgEl.style.display = "none";
+            }
+        });
+
+        if (newsModalContactBtn) {
+            newsModalContactBtn.textContent = dict["news_modal_contact_btn"] || (lang === "kk" ? "Байланысу" : "Связаться");
+        }
+    }
+
+    window.openNewsModal = function (newsId) {
+        if (!newsModal || !newsData[newsId]) return;
+        activeNewsId = newsId;
+        renderNewsModalContent(newsId);
+        newsModal.classList.add("active");
+        newsModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    };
+
+    function closeNewsModal() {
+        if (!newsModal) return;
+        newsModal.classList.remove("active");
+        newsModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        activeNewsId = null;
+    }
+
+    closeNewsBtn?.addEventListener("click", closeNewsModal);
+    closeNewsOverlay?.addEventListener("click", closeNewsModal);
+    newsModalContactBtn?.addEventListener("click", closeNewsModal);
+
+    /* =====================================================
+       LIGHTBOX (Модалкадағы суретті үлкейтіп көрсету)
+    ===================================================== */
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const closeLightboxBtn = document.getElementById("closeLightboxModal");
+    const closeLightboxOverlay = document.getElementById("closeLightboxOverlay");
+
+    function openLightbox(src, altText) {
+        if (!lightboxModal || !lightboxImage || !src) return;
+        lightboxImage.src = src;
+        lightboxImage.alt = altText || "";
+        if (lightboxCaption) {
+            lightboxCaption.textContent = altText || "";
+        }
+        lightboxModal.classList.add("active");
+        lightboxModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        if (!lightboxModal) return;
+        lightboxModal.classList.remove("active");
+        lightboxModal.setAttribute("aria-hidden", "true");
+        if (lightboxImage) {
+            lightboxImage.removeAttribute("src");
+        }
+        const isAnyModalOpen =
+            (newsModal && newsModal.classList.contains("active")) ||
+            (aboutModal && aboutModal.classList.contains("active"));
+        if (!isAnyModalOpen) {
+            document.body.style.overflow = "";
+        }
+    }
+
+    document.querySelectorAll("#newsModalGallery .news-modal-img").forEach((imgEl) => {
+        imgEl.style.cursor = "zoom-in";
+        imgEl.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const src = imgEl.getAttribute("src");
+            if (src) {
+                openLightbox(src, imgEl.getAttribute("alt"));
+            }
+        });
+    });
+
+    closeLightboxBtn?.addEventListener("click", closeLightbox);
+    closeLightboxOverlay?.addEventListener("click", closeLightbox);
+
+    // Escape басқанда ретімен жабу: лайтбокс -> жаңалық модалкасы -> компания модалкасы -> мобильді мәзір
+    document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+
+        if (lightboxModal && lightboxModal.classList.contains("active")) {
+            closeLightbox();
+            return;
+        }
+        if (newsModal && newsModal.classList.contains("active")) {
+            closeNewsModal();
+            return;
+        }
+        if (aboutModal && aboutModal.classList.contains("active")) {
+            closeAboutModal();
+            return;
+        }
+        if (mobileMenu && mobileMenu.classList.contains("active")) {
+            mobileMenu.classList.remove("active");
+            mobileMenuButton.textContent = "☰";
+            mobileMenuButton.setAttribute("aria-expanded", "false");
+        }
+    });
 
     /* =====================================================
        REQUEST FORM (Telegram-ға қатесіз жіберу)
@@ -248,7 +442,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     /* =====================================================
-       DİNAMİK BACAQLAR (БАРЛЫҚ БЕТТЕРДЕГІ БАҒАНЫ ӨЗГЕРТУ)
+       БАҒАЛАРДЫ БІРЫҢҒАЙ БАСҚАРУ
     ===================================================== */
     const productPrices = {
         ivomek: "1 000 ₸",
@@ -262,103 +456,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         myt_loshadei: "3 000 ₸"
     };
 
-    // Беттегі барлық [data-price] элементтеріне бағаларды автоматты түрде салу
     document.querySelectorAll('[data-price]').forEach(el => {
         const productKey = el.getAttribute('data-price');
         if (productPrices[productKey]) {
             el.textContent = productPrices[productKey];
         }
     });
-    /* =====================================================
-   NEWS MODAL (Жаңалықтар модальды терезесі)
-===================================================== */
-    const newsData = {
-        news_1: {
-            date: "20.09.2026",
-            image: "images/news-1.jpg",
-            titleKey: "news_1_title",
-            bodyKey: "news_1_body"
-        },
-        news_2: {
-            date: "10.09.2026",
-            image: "images/newapparates.png",
-            titleKey: "news_2_title",
-            bodyKey: "news_2_body"
-        },
-        news_3: {
-            date: "01.09.2026",
-            image: "images/oxytetravet.jpg",
-            titleKey: "news_3_title",
-            bodyKey: "news_3_body"
-        }
-    };
-
-    const newsModal = document.getElementById("newsModal");
-    const closeNewsBtn = document.getElementById("closeNewsModal");
-    const closeNewsOverlay = document.getElementById("closeNewsOverlay");
-    const newsModalContactBtn = document.getElementById("newsModalContactBtn");
-    let activeNewsId = null;
-
-    function renderNewsModalContent(newsId) {
-        const item = newsData[newsId];
-        if (!item || !translations) return;
-
-        const lang = localStorage.getItem("selectedLang") || "kk";
-        const dict = translations[lang] || translations["kk"] || translations["ru"] || {};
-
-        const titleEl = document.getElementById("newsModalTitle");
-        const dateEl = document.getElementById("newsModalDate");
-        const imgEl = document.getElementById("newsModalImage");
-        const bodyEl = document.getElementById("newsModalBody");
-
-        if (titleEl) titleEl.textContent = dict[item.titleKey] || "";
-        if (dateEl) dateEl.textContent = item.date;
-        if (imgEl) {
-            imgEl.src = item.image;
-            imgEl.alt = dict[item.titleKey] || "";
-        }
-        if (bodyEl) bodyEl.textContent = dict[item.bodyKey] || "";
-        if (newsModalContactBtn) {
-            newsModalContactBtn.textContent = dict["news_modal_contact_btn"] || (lang === "kk" ? "Байланысу" : "Связаться");
-        }
-    }
-
-    window.openNewsModal = function (newsId) {
-        if (!newsModal || !newsData[newsId]) return;
-        activeNewsId = newsId;
-        renderNewsModalContent(newsId);
-        newsModal.classList.add("active");
-        newsModal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-    };
-
-    function closeNewsModal() {
-        if (!newsModal) return;
-        newsModal.classList.remove("active");
-        newsModal.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-        activeNewsId = null;
-    }
-
-    closeNewsBtn?.addEventListener("click", closeNewsModal);
-    closeNewsOverlay?.addEventListener("click", closeNewsModal);
-    newsModalContactBtn?.addEventListener("click", closeNewsModal);
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && newsModal && newsModal.classList.contains("active")) {
-            closeNewsModal();
-        }
-    });
-
-    // Тіл ауысқанда ашық тұрған жаңалық модалкасының мәтінін де жаңарту
-    const originalChangeLanguage = window.changeLanguage;
-    window.changeLanguage = function (lang) {
-        if (typeof originalChangeLanguage === "function") {
-            originalChangeLanguage(lang);
-        }
-        if (activeNewsId && newsModal && newsModal.classList.contains("active")) {
-            renderNewsModalContent(activeNewsId);
-        }
-    };
 
 });
