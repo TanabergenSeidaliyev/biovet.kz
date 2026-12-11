@@ -15,6 +15,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     const newsModal = document.getElementById("newsModal");
     const aboutModal = document.getElementById("aboutModal");
     const lightboxModal = document.getElementById("lightboxModal");
+    const orderModal = document.getElementById("orderModal");
+
+    function updateFooterYear(lang) {
+        const currentYearElem = document.querySelector(".footer__bottom p");
+        if (currentYearElem) {
+            const year = new Date().getFullYear();
+            if (lang === 'kk') {
+                currentYearElem.innerHTML = `© ${year} ЖШС ҒӨО «БиоВет». Барлық құқықтар қорғалған.`;
+            } else {
+                currentYearElem.innerHTML = `© ${year} ТОО НПЦ «БиоВет». Все права защищены.`;
+            }
+        }
+    }
 
     // Тілді ауыстыру функциясы
     window.changeLanguage = function (lang) {
@@ -24,6 +37,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             const key = element.getAttribute('data-i18n');
             if (translations[lang] && translations[lang][key]) {
                 element.textContent = translations[lang][key];
+            }
+        });
+
+        // placeholder мәтіндерін тілге сай ауыстыру
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+            const key = element.getAttribute('data-i18n-placeholder');
+            if (translations[lang] && translations[lang][key]) {
+                element.setAttribute('placeholder', translations[lang][key]);
             }
         });
 
@@ -48,18 +69,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             renderNewsModalContent(activeNewsId);
         }
     };
-
-    function updateFooterYear(lang) {
-        const currentYearElem = document.querySelector(".footer__bottom p");
-        if (currentYearElem) {
-            const year = new Date().getFullYear();
-            if (lang === 'kk') {
-                currentYearElem.innerHTML = `© ${year} ЖШС ҒӨО «БиоВет». Барлық құқықтар қорғалған.`;
-            } else {
-                currentYearElem.innerHTML = `© ${year} ТОО НПЦ «БиоВет». Все права защищены.`;
-            }
-        }
-    }
 
     // Бет жүктелген кезде сақталған тілді қолдану
     const savedLang = localStorage.getItem('selectedLang') || 'kk';
@@ -192,7 +201,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             date: "01.09.2026",
             images: [
                 "images/oxytetravet.jpg",
-                "images/ivomek.jpg"
+                "images/biovet-logo-1.jpg"
             ],
             titleKey: "news_3_title",
             bodyKey: "news_3_body"
@@ -322,7 +331,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
         const isAnyModalOpen =
             (newsModal && newsModal.classList.contains("active")) ||
-            (aboutModal && aboutModal.classList.contains("active"));
+            (aboutModal && aboutModal.classList.contains("active")) ||
+            (orderModal && orderModal.classList.contains("active"));
         if (!isAnyModalOpen) {
             document.body.style.overflow = "";
         }
@@ -342,12 +352,57 @@ document.addEventListener("DOMContentLoaded", async () => {
     closeLightboxBtn?.addEventListener("click", closeLightbox);
     closeLightboxOverlay?.addEventListener("click", closeLightbox);
 
-    // Escape басқанда ретімен жабу: лайтбокс -> жаңалық модалкасы -> компания модалкасы -> мобильді мәзір
+    /* =====================================================
+       ORDER MODAL (Тапсырыс беру модальды терезесі)
+    ===================================================== */
+    const closeOrderBtn = document.getElementById("closeOrderModal");
+    const closeOrderOverlay = document.getElementById("closeOrderOverlay");
+
+    window.openOrderModal = function (productValue = "") {
+        if (!orderModal) return;
+
+        orderModal.querySelectorAll('input[name="products"]').forEach((cb) => {
+            cb.checked = productValue ? cb.value === productValue : false;
+        });
+
+        orderModal.classList.add("active");
+        orderModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        const firstInput = orderModal.querySelector('input[name="name"]');
+        if (firstInput) {
+            setTimeout(() => firstInput.focus(), 50);
+        }
+    };
+
+    function closeOrderModal() {
+        if (!orderModal) return;
+        orderModal.classList.remove("active");
+        orderModal.setAttribute("aria-hidden", "true");
+
+        const isAnyOtherModalOpen =
+            (lightboxModal && lightboxModal.classList.contains("active")) ||
+            (newsModal && newsModal.classList.contains("active")) ||
+            (aboutModal && aboutModal.classList.contains("active"));
+
+        if (!isAnyOtherModalOpen) {
+            document.body.style.overflow = "";
+        }
+    }
+
+    closeOrderBtn?.addEventListener("click", closeOrderModal);
+    closeOrderOverlay?.addEventListener("click", closeOrderModal);
+
+    // Escape басқанда ретімен жабу: лайтбокс -> тапсырыс модалкасы -> жаңалық модалкасы -> компания модалкасы -> мобильді мәзір
     document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
 
         if (lightboxModal && lightboxModal.classList.contains("active")) {
             closeLightbox();
+            return;
+        }
+        if (orderModal && orderModal.classList.contains("active")) {
+            closeOrderModal();
             return;
         }
         if (newsModal && newsModal.classList.contains("active")) {
@@ -366,80 +421,167 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     /* =====================================================
-       REQUEST FORM (Telegram-ға қатесіз жіберу)
+       REQUEST FORM (Беттегі форма + Модалка формасы -> /api/leads)
     ===================================================== */
-    const requestFormElement = document.getElementById("requestForm");
+    // Сервер іске қосылғанда "/api" деп қоясың
+    const API_BASE_URL = "";
 
-    if (requestFormElement) {
-        requestFormElement.addEventListener("submit", async (event) => {
-            event.preventDefault();
+    function normalizePhone(rawPhone) {
+        return String(rawPhone || "").trim();
+    }
 
-            const formData = new FormData(requestFormElement);
-            const name = formData.get("name");
-            const phone = formData.get("phone");
-            const message = formData.get("message");
+    async function solveAltchaChallenge(challengeData) {
+        if (!challengeData || challengeData.algorithm !== "SHA-256") return null;
+        if (!globalThis.crypto?.subtle) return null;
 
-            const selectedProducts = [];
-            document.querySelectorAll('input[name="products"]:checked').forEach(cb => {
-                selectedProducts.push(cb.value);
-            });
+        const encoder = new TextEncoder();
+        const startTime = Date.now();
+        const maxNumber = Math.max(0, Number(challengeData.maxnumber) || 0);
 
-            const product = selectedProducts.length > 0 ? selectedProducts.join(", ") : "Көрсетілмеген";
+        for (let num = 0; num <= maxNumber; num++) {
+            const digest = await crypto.subtle.digest(
+                "SHA-256",
+                encoder.encode(`${challengeData.salt}${num}`)
+            );
+            const hex = Array.from(new Uint8Array(digest))
+                .map((b) => b.toString(16).padStart(2, "0"))
+                .join("");
 
-            const text = `Жаңа өтінім (БиоВет):\n\n` +
-                `Аты: ${name}\n` +
-                `Телефон: ${phone}\n` +
-                `Өнім(дер): ${product}\n` +
-                `Хабарлама: ${message || 'Жоқ'}`;
-
-            const TOKEN = 'HIDDEN';
-            const CHAT_IDS = ['HIDDEN'];
-            const url = `https://api.telegram.org/bot${TOKEN}/sendMessage`;
-
-            try {
-                const promises = CHAT_IDS.map(chatId =>
-                    fetch(url, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            chat_id: chatId,
-                            text: text
-                        })
+            if (hex === challengeData.challenge) {
+                return btoa(
+                    JSON.stringify({
+                        algorithm: challengeData.algorithm,
+                        challenge: challengeData.challenge,
+                        number: num,
+                        salt: challengeData.salt,
+                        signature: challengeData.signature,
+                        took: Date.now() - startTime,
                     })
                 );
+            }
+        }
+        return null;
+    }
 
-                const responses = await Promise.all(promises);
-                const allSuccess = responses.every(res => res.ok);
+    async function getAltchaPayloadIfAvailable() {
+        if (!API_BASE_URL) return null;
+        try {
+            const res = await fetch(`${API_BASE_URL}/leads/challenge`, {
+                method: "GET",
+                cache: "no-store",
+            });
+            if (!res.ok) return null;
+            const challengeData = await res.json();
+            return await solveAltchaChallenge(challengeData);
+        } catch {
+            return null;
+        }
+    }
 
-                const currentLang = localStorage.getItem('selectedLang') || 'kk';
+    function bindLeadForm(formEl, { closeOnSuccess = false } = {}) {
+        if (!formEl) return;
 
-                if (allSuccess) {
-                    if (currentLang === 'kk') {
-                        alert("Рахмет! Өтініміңіз сәтті жіберілді. Жақын арада сізбен хабарласамыз.");
-                    } else {
-                        alert("Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.");
-                    }
-                    requestFormElement.reset();
-                    document.querySelectorAll('input[name="products"]').forEach(cb => cb.checked = false);
+        formEl.querySelectorAll('input[name="name"], input[name="phone"]').forEach((field) => {
+            field.addEventListener("invalid", () => {
+                const lang = localStorage.getItem("selectedLang") || "kk";
+                field.setCustomValidity(
+                    lang === "kk" ? "Бұл өрісті толтырыңыз." : "Заполните это поле."
+                );
+            });
+            field.addEventListener("input", () => {
+                field.setCustomValidity("");
+            });
+        });
+
+        formEl.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const currentLang = localStorage.getItem("selectedLang") || "kk";
+            const submitBtn = formEl.querySelector('button[type="submit"]');
+
+            const formData = new FormData(formEl);
+            const name = String(formData.get("name") || "").trim();
+            const phone = normalizePhone(formData.get("phone"));
+            const message = String(formData.get("message") || "").trim();
+
+            const selectedProducts = Array.from(
+                formEl.querySelectorAll('input[name="products"]:checked')
+            ).map((cb) => cb.value);
+
+            if (!name || !phone) {
+                alert(
+                    currentLang === "kk"
+                        ? "Атыңыз бен телефон нөміріңізді толтырыңыз."
+                        : "Пожалуйста, укажите ваше имя и номер телефона."
+                );
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+
+            try {
+                const altchaPayload = await getAltchaPayloadIfAvailable();
+
+                const payload = {
+                    name,
+                    phone,
+                    products: selectedProducts,
+                    message,
+                    lang: currentLang,
+                    ...(altchaPayload ? { altcha: altchaPayload } : {}),
+                };
+
+                if (!API_BASE_URL) {
+                    console.log("[DEV] /leads payload:", payload);
+                    alert(
+                        currentLang === "kk"
+                            ? "Консольге шығарылды. Сервер қосылған соң нақты жіберіледі."
+                            : "Данные заявки выведены в консоль. После подключения сервера отправка пойдет."
+                    );
+                    formEl.reset();
+                    formEl.querySelectorAll('input[name="products"]').forEach((cb) => (cb.checked = false));
+                    if (closeOnSuccess) closeOrderModal();
+                    return;
+                }
+
+                const response = await fetch(`${API_BASE_URL}/leads`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                if (response.ok) {
+                    alert(
+                        currentLang === "kk"
+                            ? "Рахмет! Өтініміңіз сәтті жіберілді. Жақын арада сізбен хабарласамыз."
+                            : "Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время."
+                    );
+                    formEl.reset();
+                    formEl.querySelectorAll('input[name="products"]').forEach((cb) => (cb.checked = false));
+                    if (closeOnSuccess) closeOrderModal();
                 } else {
-                    if (currentLang === 'kk') {
-                        alert("Қате орын алды. Кейінірек қайталап көріңіз.");
-                    } else {
-                        alert("Произошла ошибка. Попробуйте позже.");
-                    }
+                    alert(
+                        currentLang === "kk"
+                            ? "Қате орын алды. Кейінірек қайталап көріңіз."
+                            : "Произошла ошибка. Попробуйте позже."
+                    );
                 }
             } catch (error) {
-                const currentLang = localStorage.getItem('selectedLang') || 'kk';
-                if (currentLang === 'kk') {
-                    alert("Байланыс қатесі. Интернет қосылымын тексеріңіз.");
-                } else {
-                    alert("Ошибка связи. Проверьте интернет-соединение.");
-                }
+                alert(
+                    currentLang === "kk"
+                        ? "Байланыс қатесі. Интернет қосылымын тексеріңіз."
+                        : "Ошибка связи. Проверьте интернет-соединение."
+                );
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
             }
         });
     }
+
+    bindLeadForm(document.getElementById("requestForm"), { closeOnSuccess: false });
+    bindLeadForm(document.getElementById("modalRequestForm"), { closeOnSuccess: true });
 
     /* =====================================================
        БАҒАЛАРДЫ БІРЫҢҒАЙ БАСҚАРУ

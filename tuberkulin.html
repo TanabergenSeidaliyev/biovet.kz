@@ -121,19 +121,23 @@
                         <div class="product-benefits">
                             <h4 class="product-benefits__title" data-i18n="benefits_title">Основные преимущества:</h4>
                             <ul class="product-benefits__list">
-                                <li data-i18n="benefit_1_tuberkulin">Предназначен для диагностики туберкулеза у животных;</li>
+                                <li data-i18n="benefit_1_tuberkulin">Предназначен для диагностики туберкулеза у
+                                    животных;</li>
                                 <li data-i18n="benefit_2_tuberkulin">Безвреден, лечебными свойствами не обладает;</li>
-                                <li data-i18n="benefit_3_tuberkulin">Применяется для аллергического исследования широкого спектра млекопитающих (сельскохозяйственные животные, собаки, кошки, пушные звери и др.);</li>
-                                <li data-i18n="benefit_4_tuberkulin">Учет реакции проводят через 48–72 часа в зависимости от вида животного.</li>
+                                <li data-i18n="benefit_3_tuberkulin">Применяется для аллергического исследования
+                                    широкого спектра млекопитающих (сельскохозяйственные животные, собаки, кошки, пушные
+                                    звери и др.);</li>
+                                <li data-i18n="benefit_4_tuberkulin">Учет реакции проводят через 48–72 часа в
+                                    зависимости от вида животного.</li>
                             </ul>
                         </div>
 
                         <!-- Батырмалар -->
                         <div class="product-single__actions">
-                            <a href="index.html#contacts" onclick="localStorage.setItem('selectedProduct', 'tuberkulin')"
+                            <button type="button" onclick="openOrderModal('tuberkulin')"
                                 class="button button--primary product-single__btn-order" data-i18n="order">
                                 Заказать препарат
-                            </a>
+                            </button>
                             <a href="index.html#products" class="button button--outline product-single__btn-back"
                                 data-i18n="back_to_catalog">
                                 ← Назад к каталогу
@@ -158,6 +162,72 @@
 
             </div>
 
+        </div>
+        <!-- Өтінім беретін модальды терезе -->
+        <div class="modal" id="orderModal" aria-hidden="true">
+            <div class="modal__overlay" id="closeOrderOverlay"></div>
+            <div class="modal__content">
+                <button type="button" class="modal__close" id="closeOrderModal" aria-label="Закрыть">&times;</button>
+                <h2 data-i18n="order_modal_title">Оформить заказ</h2>
+
+                <form class="request-form" id="modalRequestForm"
+                    style="padding: 0; background: transparent; border: 0;">
+                    <div class="form-group">
+                        <label for="modalName" data-i18n="form_name">Ваше имя</label>
+                        <input type="text" id="modalName" name="name" placeholder="Введите имя"
+                            data-i18n-placeholder="form_name_ph" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modalPhone" data-i18n="form_phone">Телефон</label>
+                        <input type="tel" id="modalPhone" name="phone" placeholder="+7 (___) ___-__-__"
+                            data-i18n-placeholder="form_phone_ph" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="form_prod">Интересующий продукт (можно выбрать несколько)</label>
+                        <div class="product-checkboxes">
+                            <label>
+                                <input type="checkbox" name="products" value="ivomek"> Ивомек
+                            </label>
+                            <label>
+                                <input type="checkbox" name="products" value="ivergel"> Ивергель
+                            </label>
+                            <label>
+                                <input type="checkbox" name="products" value="ketozol"> Кетозол
+                            </label>
+                            <label>
+                                <input type="checkbox" name="products" value="levotetrin"> Левотетрин
+                            </label>
+                            <label>
+                                <input type="checkbox" name="products" value="glac"> Глак
+                            </label>
+                            <label>
+                                <input type="checkbox" name="products" value="fenazol"> Феназол
+                            </label>
+                            <label>
+                                <input type="checkbox" name="products" value="oftalmovet"> Офтальмовет
+                            </label>
+                            <label>
+                                <input type="checkbox" name="products" value="tuberkulin"> Туберкулин
+                            </label>
+                            <label>
+                                <input type="checkbox" name="products" value="myt_loshadei"> Вакцина против мыта лошадей
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modalMessage" data-i18n="form_msg">Сообщение</label>
+                        <textarea id="modalMessage" name="message" rows="4" placeholder="Опишите ваш запрос"
+                            data-i18n-placeholder="form_msg_ph"></textarea>
+                    </div>
+
+                    <button type="submit" class="button button--primary" data-i18n="form_submit">
+                        Отправить заявку
+                    </button>
+                </form>
+            </div>
         </div>
     </main>
 

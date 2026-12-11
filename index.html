@@ -29,7 +29,7 @@
         <div class="container header__inner">
 
             <!-- Logo -->
-            <a href="/" class="logo">
+            <a href="#about" class="logo">
                 <div class="logo__icon">
                     <img src="images/logo1.png" alt="логотип ТОО НПЦ БиоВет">
                 </div>
@@ -333,10 +333,10 @@
                                     <span class="price-value" data-price="ivomek"></span>
                                 </div>
 
-                                <a href="#contacts" onclick="selectProduct('ivomek')"
+                                <button type="button" onclick="openOrderModal('ivomek')"
                                     class="button button--primary product-card__btn" data-i18n="order">
-                                    <span>Заказать</span>
-                                </a>
+                                    Заказать
+                                </button>
                             </div>
                         </div>
                     </article>
@@ -372,9 +372,10 @@
                                     <span class="price-value" data-price="ivergel"></span>
                                 </div>
 
-                                <a href="#contacts" onclick="selectProduct('ivergel')"
+                                <button type="button" onclick="openOrderModal('ivergel')"
                                     class="button button--primary product-card__btn" data-i18n="order">
-                                    <span>Заказать</span>
+                                    Заказать
+                                </button>
                                 </a>
                             </div>
                         </div>
@@ -417,10 +418,10 @@
                                     <span class="price-value" data-price="ketozol"></span>
                                 </div>
 
-                                <a href="#contacts" onclick="selectProduct('ketozol')"
+                                <button type="button" onclick="openOrderModal('ketozol')"
                                     class="button button--primary product-card__btn" data-i18n="order">
-                                    <span>Заказать</span>
-                                </a>
+                                    Заказать
+                                </button>
                             </div>
                         </div>
                     </article>
@@ -462,10 +463,10 @@
                                     <span class="price-value" data-price="levotetrin"></span>
                                 </div>
 
-                                <a href="#contacts" onclick="selectProduct('levotetrin')"
+                                <button type="button" onclick="openOrderModal('levotetrin')"
                                     class="button button--primary product-card__btn" data-i18n="order">
-                                    <span>Заказать</span>
-                                </a>
+                                    Заказать
+                                </button>
                             </div>
                         </div>
                     </article>
@@ -504,10 +505,10 @@
                                     <span class="price-value" data-price="fenazol"></span>
                                 </div>
 
-                                <a href="#contacts" onclick="selectProduct('fenazol')"
+                                <button type="button" onclick="openOrderModal('fenazol')"
                                     class="button button--primary product-card__btn" data-i18n="order">
                                     <span>Заказать</span>
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </article>
@@ -544,10 +545,10 @@
                                     <span class="price-value" data-price="glac"></span>
                                 </div>
 
-                                <a href="#contacts" onclick="selectProduct('glac')"
+                                <button type="button" onclick="openOrderModal('glac')"
                                     class="button button--primary product-card__btn" data-i18n="order">
                                     <span>Заказать</span>
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </article>
@@ -586,10 +587,10 @@
                                     <span class="price-value" data-price="oftalmovet"></span>
                                 </div>
 
-                                <a href="#contacts" onclick="selectProduct('oftalmovet')"
+                                <button type="button" onclick="openOrderModal('oftalmovet')"
                                     class="button button--primary product-card__btn" data-i18n="order">
                                     <span>Заказать</span>
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </article>
@@ -632,10 +633,10 @@
                                     <span class="price-value" data-price="tuberkulin"></span>
                                 </div>
 
-                                <a href="#contacts" onclick="selectProduct('tuberkulin')"
+                                <button type="button" onclick="openOrderModal('tuberkulin')"
                                     class="button button--primary product-card__btn" data-i18n="order">
                                     <span>Заказать</span>
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </article>
@@ -675,16 +676,85 @@
                                     <span class="price-value" data-price="myt_loshadei"></span>
                                 </div>
 
-                                <a href="#contacts" onclick="selectProduct('myt_loshadei')"
+                                <button type="button" onclick="openOrderModal('myt_loshadei')"
                                     class="button button--primary product-card__btn" data-i18n="order">
                                     <span>Заказать</span>
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </article>
 
                 </div>
 
+            </div>
+
+            <!-- Өтінім беретін модальды терезе -->
+            <div class="modal" id="orderModal" aria-hidden="true">
+                <div class="modal__overlay" id="closeOrderOverlay"></div>
+                <div class="modal__content">
+                    <button type="button" class="modal__close" id="closeOrderModal"
+                        aria-label="Закрыть">&times;</button>
+                    <h2 data-i18n="order_modal_title">Оформить заказ</h2>
+
+                    <form class="request-form" id="modalRequestForm"
+                        style="padding: 0; background: transparent; border: 0;">
+                        <div class="form-group">
+                            <label for="modalName" data-i18n="form_name">Ваше имя</label>
+                            <input type="text" id="modalName" name="name" placeholder="Введите имя"
+                                data-i18n-placeholder="form_name_ph" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="modalPhone" data-i18n="form_phone">Телефон</label>
+                            <input type="tel" id="modalPhone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="form_prod">Интересующий продукт</label>
+                            <div class="product-checkboxes"
+                                style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; max-height: 160px; overflow-y: auto; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--white);">
+                                <label>
+                                    <input type="checkbox" name="products" value="ivomek"> Ивомек
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="products" value="ivergel"> Ивергель
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="products" value="ketozol"> Кетозол
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="products" value="levotetrin"> Левотетрин
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="products" value="glac"> Глак
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="products" value="fenazol"> Феназол
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="products" value="oftalmovet"> Офтальмовет
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="products" value="tuberkulin"> Туберкулин
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="products" value="myt_loshadei"> Вакцина против мыта
+                                    лошадей
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="modalMessage" data-i18n="form_msg">Сообщение</label>
+                            <textarea id="modalMessage" name="message" rows="4" placeholder="Опишите ваш запрос"
+                                data-i18n-placeholder="form_msg_ph"></textarea>
+                        </div>
+
+                        <button type="submit" class="button button--primary" data-i18n="form_submit">
+                            Отправить заявку
+                        </button>
+                    </form>
+                </div>
             </div>
 
         </section>
@@ -1049,9 +1119,9 @@
 
                     <div class="form-group">
                         <label for="name" data-i18n="form_name">Ваше имя</label>
-                        <input type="text" id="name" name="name" placeholder="Введите имя" required>
+                        <input type="text" id="name" name="name" placeholder="Введите имя"
+                            data-i18n-placeholder="form_name_ph" required>
                     </div>
-
 
                     <div class="form-group">
                         <label for="phone" data-i18n="form_phone">Телефон</label>
@@ -1104,13 +1174,19 @@
                                 <input type="checkbox" name="products" value="tuberkulin"
                                     style="width: 18px; height: 18px; cursor: pointer;"> Туберкулин
                             </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 10px; font-weight: normal; cursor: pointer;">
+                                <input type="checkbox" name="products" value="myt_loshadei"
+                                    style="width: 18px; height: 18px; cursor: pointer;"> Вакцина против мыта лошадей
+                            </label>
                         </div>
                     </div>
 
 
                     <div class="form-group">
                         <label for="message" data-i18n="form_msg">Сообщение</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Опишите ваш запрос"></textarea>
+                        <textarea id="message" name="message" rows="5" placeholder="Опишите ваш запрос"
+                            data-i18n-placeholder="form_msg_ph"></textarea>
                     </div>
 
 
