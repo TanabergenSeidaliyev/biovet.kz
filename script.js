@@ -433,7 +433,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     /* =====================================================
-       REQUEST FORM (Беттегі форма + Модалка формасы -> WhatsApp)
+       REQUEST FORM  WhatsApp
     ===================================================== */
     function normalizePhone(rawPhone) {
         return String(rawPhone || "").trim();
@@ -523,7 +523,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         myt_loshadei: "3 000 ₸"
     };
 
-    document.querySelectorAll('[data-price]').forEach(el => {
+    function renderProductPrices() {
+    document.querySelectorAll('[data-price]').forEach((el) => {
         const productKey = el.getAttribute('data-price');
         if (productPrices[productKey]) {
             el.textContent = productPrices[productKey];

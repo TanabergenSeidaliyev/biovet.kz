@@ -6,8 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" data-i18n-content="fenazol_meta_desc"
         content="Феназол — ЖШС ҒӨО «БиоВет» ветеринарлық препараты. Қолданылуы, сипаттамасы, бағасы және тапсырыс беру.">
-
-    <!-- Әлеуметтік желілер мен мессенджерлердегі алдын ала қарау (Open Graph) -->
     <meta property="og:type" content="product">
     <meta property="og:title" data-i18n-content="fenazol_meta_title" content="Феназол — ТОО НПЦ «БиоВет»">
     <meta property="og:description" data-i18n-content="fenazol_p1_meta_desc"
@@ -16,20 +14,17 @@
     <meta property="og:url" content="https://biovet.kz/fenazol.html">
     <title data-i18n="fenazol_meta_title">Феназол — ЖШС ҒӨО «БиоВет»</title>
 
-    <!-- Негізгі стильдер файлы және иконкалар -->
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="./favicon.ico" sizes="any">
     <link rel="canonical" href="https://biovet.kz/fenazol.html">
 </head>
 
 <body>
-
     <!-- =========================
-         HEADER (index.html-мен бірдей)
+         HEADER 
     ========================== -->
     <header class="header">
         <div class="container header__inner">
-            <!-- Logo -->
             <a href="index.html" class="logo">
                 <div class="logo__icon">
                     <img src="images/logo1.png" alt="логотип ТОО НПЦ БиоВет">
@@ -39,8 +34,6 @@
                     <span data-i18n="logo_subtitle">Качество. Надёжность. Развитие.</span>
                 </div>
             </a>
-
-            <!-- Desktop Navigation -->
             <nav class="navigation">
                 <a href="index.html#home" class="navigation__link" data-i18n="nav_home">Главная</a>
                 <a href="index.html#about" class="navigation__link" data-i18n="nav_about">О компании</a>
@@ -87,8 +80,6 @@
     ========================== -->
     <main class="section product-page">
         <div class="container">
-
-            <!-- Навигациялық жол -->
             <div class="breadcrumbs">
                 <a href="index.html" data-i18n="nav_home">Главная</a>
                 <span>/</span>
@@ -97,47 +88,37 @@
                 <span data-i18n="p5_title">Феназол</span>
             </div>
 
-            <!-- Негізгі өнім блогы -->
             <div class="product-single">
-
-                <!-- Жоғарғы бөлік: Сол жақта Сурет + Баға, Оң жақта Ветпрепарат + Атауы + Батырмалар -->
                 <div class="product-single__top">
-
-                    <!-- Сол жағы: Сурет + Баға -->
                     <div class="product-single__media">
                         <div class="product-single__image">
                             <span class="product-card__badge" data-i18n="in_stock">В наличии</span>
                             <img src="images/fenozol.jpg" alt="Феназол">
                         </div>
-
-                        <!-- Баға блогы (суреттің астында) -->
                         <div class="product-price-box">
                             <div class="product-price-box__header">
                                 <span class="product-price-box__label" data-i18n="price_label">Цена</span>
-                                <span class="product-price-box__unit" data-i18n="per_pack">(за 1 упаковку)</span>
+                                <span class="product-price-box__unit" data-i18n="per_vial_3">(за 1 блистеру)</span>
                             </div>
                             <div class="product-price-box__value" data-price="fenazol"></div>
                         </div>
                     </div>
-
-                    <!-- Оң жағы: Ветпрепарат + Атауы + Қысқа артықшылықтар + Батырмалар -->
                     <div class="product-single__summary">
                         <span class="section-header__subtitle product-single__category"
                             data-i18n="product_category">ВЕТЕРИНАРНЫЙ ПРЕПАРАТ</span>
                         <h1 class="product-single__title" data-i18n="p5_title">Феназол</h1>
-
-                        <!-- Артықшылықтары -->
                         <div class="product-benefits">
                             <h4 class="product-benefits__title" data-i18n="benefits_title">Основные преимущества:</h4>
                             <ul class="product-benefits__list">
-                                <li data-i18n="benefit_1_fenazol">Широкий спектр антигельминтного действия против круглых и ленточных червей на всех стадиях развития;</li>
-                                <li data-i18n="benefit_2_fenazol">Благодаря привлекательному вкусу поедается собаками охотно;</li>
-                                <li data-i18n="benefit_3_fenazol">Применяется с профилактической и лечебной целью ежеквартально;</li>
+                                <li data-i18n="benefit_1_fenazol">Широкий спектр антигельминтного действия против
+                                    круглых и ленточных червей на всех стадиях развития;</li>
+                                <li data-i18n="benefit_2_fenazol">Благодаря привлекательному вкусу поедается собаками
+                                    охотно;</li>
+                                <li data-i18n="benefit_3_fenazol">Применяется с профилактической и лечебной целью
+                                    ежеквартально;</li>
                                 <li data-i18n="benefit_4_fenazol">Срок годности — 5 лет.</li>
                             </ul>
                         </div>
-
-                        <!-- Батырмалар -->
                         <div class="product-single__actions">
                             <button type="button" onclick="openOrderModal('fenazol')"
                                 class="button button--primary product-single__btn-order" data-i18n="order">
@@ -151,29 +132,126 @@
                     </div>
 
                 </div>
-
-                <!-- Төменгі бөлік: Сипаттама мәтіні беттің түгел еніне тарап тұрады -->
                 <div class="product-single__full-desc">
                     <h3 class="product-single__desc-title" data-i18n="description_title">Описание и применение:</h3>
-                    <p class="product-single__desc" data-i18n="p5_desc">
-                        Феназол — антипаразитарный препарат в виде таблеток со вкусом мяса для собак, содержащий
-                        празиквантел и фебандазол. Обладает широким спектром антигельминтного действия против круглых
-                        и ленточных червей на всех стадиях развития. Благодаря привлекательному вкусу поедается
-                        собаками охотно. Применяется с профилактической и лечебной целью ежеквартально. Срок годности — 5
-                        лет.
+
+                    <p>
+                        <strong data-i18n="p5_composition_title">Состав и форма выпуска:</strong>
+                        <span data-i18n="p5_composition_text">
+                            Таблетка бледно-желтого цвета, массой 0,7 г содержит 50 мг Празиквантела, 50 мг Фебандазола.
+                            В блистере 10 таблеток.
+                        </span>
+                    </p>
+
+                    <h4 class="product-single__sub-title" data-i18n="p5_bio_title">Биологические свойства</h4>
+                    <p>
+                        <span data-i18n="p5_bio_body">
+                            Феназол обладает широким спектром антигельминтного действия на все стадии развития круглых и
+                            ленточных червей, в том числе Echinococcus granulosus, Echinococcus multiocularis,
+                            Dipylidium caninum, Diphyllobothrium latum, Multiceps multiceps, Mesocestoides lineatum,
+                            Toxocara canis, Toxocara cati, Toxascaris leonina, Taenia hydatigena, Taenia pisiformis,
+                            паразитирующих у плотоядных семейства псовых и кошачьих. Механизм действия препарата основан
+                            на угнетении ферментов, повреждения оболочки и мышечной ткани паразита, что приводит к
+                            нарушению нервно-мышечной иннервации, параличу и гибели гельминта. Феназол малотоксичен для
+                            теплокровных животных, не обладает сенсибилизирующими, эмбриотоксическими и тератогенными
+                            свойствами.
+                        </span>
+                    </p>
+
+                    <h4 class="product-single__sub-title" data-i18n="p5_usage_title">Порядок применения препарата</h4>
+                    <p>
+                        <span data-i18n="p5_usage_body">
+                            Феназол предназначен для профилактической и терапевтической дегельминтизации собак при
+                            нематодозах (токсокароз, токсаскаридоз, унцинариоз, анкилостомоз, трихоцефалез) и цестодозах
+                            (тениоз, эхинококкоз, дипилидиоз, дифиллоботриоз, мезоцестодоз). Удобство применения этого
+                            препарата заключается в том, что он имеет вкус мяса и его можно не маскировать в пищу или
+                            закладывать в пасть, рискую своими пальцами. Собаки охотно поедают таблетки самостоятельно.
+                        </span>
+                    </p>
+
+                    <h4 class="product-single__sub-title" data-i18n="p5_dose_title">Дозы и способ применения</h4>
+                    <p>
+                        <span data-i18n="p5_dose_body">
+                            Феназол вводят собакам внутрь однократно из расчета 1 таблетка (0,7 г) на 10 кг массы
+                            животного, в утреннее кормление с небольшим количеством корма (с куском мяса, колбасы, с
+                            фаршем, сыром). Предварительной голодной диеты и применение слабительных средств не
+                            требуется. С профилактической целью дегельминтизацию собак проводят ежеквартально, перед
+                            вакцинацией и спариванием.
+                        </span>
+                    </p>
+
+                    <div class="table-responsive">
+                        <table class="dose-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="dose_col_group">Группа</th>
+                                    <th data-i18n="dose_col_weight">Живая масса</th>
+                                    <th data-i18n="dose_col_amount">Феназол</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td rowspan="3" data-i18n="dose_group_small">Щенки и маленькие собаки</td>
+                                    <td>0,5 – 2 кг</td>
+                                    <td data-i18n="dose_1_4">1/4 таблетки</td>
+                                </tr>
+                                <tr>
+                                    <td>2 – 5 кг</td>
+                                    <td data-i18n="dose_1_2">1/2 таблетки</td>
+                                </tr>
+                                <tr>
+                                    <td>5 – 10 кг</td>
+                                    <td data-i18n="dose_1">1 таблетка</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2" data-i18n="dose_group_medium">Средние собаки</td>
+                                    <td>10 – 20 кг</td>
+                                    <td data-i18n="dose_2">2 таблетки</td>
+                                </tr>
+                                <tr>
+                                    <td>20 – 30 кг</td>
+                                    <td data-i18n="dose_3">3 таблетки</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="1" data-i18n="dose_group_large">Крупные собаки</td>
+                                    <td>30 – 40 кг</td>
+                                    <td data-i18n="dose_4">4 таблетки</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        <strong data-i18n="p5_side_effects_label">Побочные действия:</strong>
+                        <span data-i18n="p5_side_effects_text">
+                            При правильном применении препарата побочные действия и осложнения не наблюдаются.
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong data-i18n="p5_contraindications_label">Противопоказания:</strong>
+                        <span data-i18n="p5_contraindications_text">
+                            Феназол не следует применять щенным сукам в первые две трети периода беременности.
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong data-i18n="p5_storage_label">Условия хранения:</strong>
+                        <span data-i18n="p5_storage_text">
+                            Список Б. В заводской упаковке в недоступном для детей и животных месте при температуре от
+                            минус 5 °С до плюс 25 °С. Срок годности — 5 лет. Изготовитель ТОО НПЦ «БиоВет». 050008, РК,
+                            г. Алматы, ул. Карасай Батыра, 191 литер «А», тел/факс 8 (727) - 233-47-87, e.mail:
+                            biovet.kaz@mail.ru.
+                        </span>
                     </p>
                 </div>
-
             </div>
-
         </div>
-        <!-- Өтінім беретін модальды терезе -->
         <div class="modal" id="orderModal" aria-hidden="true">
             <div class="modal__overlay" id="closeOrderOverlay"></div>
             <div class="modal__content">
                 <button type="button" class="modal__close" id="closeOrderModal" aria-label="Закрыть">&times;</button>
                 <h2 data-i18n="order_modal_title">Оформить заказ</h2>
-
                 <form class="request-form" id="modalRequestForm"
                     style="padding: 0; background: transparent; border: 0;">
                     <div class="form-group">
@@ -181,13 +259,11 @@
                         <input type="text" id="modalName" name="name" placeholder="Введите имя"
                             data-i18n-placeholder="form_name_ph" required>
                     </div>
-
                     <div class="form-group">
                         <label for="modalPhone" data-i18n="form_phone">Телефон</label>
                         <input type="tel" id="modalPhone" name="phone" placeholder="+7 (___) ___-__-__"
                             data-i18n-placeholder="form_phone_ph" required>
                     </div>
-
                     <div class="form-group">
                         <label data-i18n="form_prod">Интересующий продукт (можно выбрать несколько)</label>
                         <div class="product-checkboxes">
@@ -216,17 +292,16 @@
                                 <input type="checkbox" name="products" value="tuberkulin"> Туберкулин
                             </label>
                             <label>
-                                <input type="checkbox" name="products" value="myt_loshadei"><span data-i18n="p9_title">Вакцина против мыта лошадей</span>
+                                <input type="checkbox" name="products" value="myt_loshadei"><span
+                                    data-i18n="p9_title">Вакцина против мыта лошадей</span>
                             </label>
                         </div>
                     </div>
-
                     <div class="form-group">
                         <label for="modalMessage" data-i18n="form_msg">Сообщение</label>
                         <textarea id="modalMessage" name="message" rows="4" placeholder="Опишите ваш запрос"
                             data-i18n-placeholder="form_msg_ph"></textarea>
                     </div>
-
                     <button type="submit" class="button button--primary" data-i18n="form_submit">
                         Отправить заявку
                     </button>
@@ -234,9 +309,8 @@
             </div>
         </div>
     </main>
-
     <!-- =========================
-         FOOTER (index.html-мен бірдей)
+         FOOTER 
     ========================== -->
     <footer class="footer">
         <div class="container footer__top">
@@ -292,8 +366,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- JavaScript -->
     <script src="script.js"></script>
 </body>
 
