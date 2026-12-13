@@ -486,15 +486,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const text = currentLang === "kk"
                 ? `Сәлеметсіз бе! Сайттан жаңа өтінім (БиоВет):\n\n` +
-                  `Аты-жөні: ${name}\n` +
-                  `Телефон: ${phone}\n` +
-                  `Таңдаған өнім(дер): ${productsStr}\n` +
-                  `Хабарлама: ${message || noMsgText}`
+                `Аты-жөні: ${name}\n` +
+                `Телефон: ${phone}\n` +
+                `Таңдаған өнім(дер): ${productsStr}\n` +
+                `Хабарлама: ${message || noMsgText}`
                 : `Здравствуйте! Новая заявка с сайта (БиоВет):\n\n` +
-                  `Имя: ${name}\n` +
-                  `Телефон: ${phone}\n` +
-                  `Выбранный продукт(ы): ${productsStr}\n` +
-                  `Сообщение: ${message || noMsgText}`;
+                `Имя: ${name}\n` +
+                `Телефон: ${phone}\n` +
+                `Выбранный продукт(ы): ${productsStr}\n` +
+                `Сообщение: ${message || noMsgText}`;
 
             const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
             window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -524,11 +524,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     function renderProductPrices() {
-    document.querySelectorAll('[data-price]').forEach((el) => {
-        const productKey = el.getAttribute('data-price');
-        if (productPrices[productKey]) {
-            el.textContent = productPrices[productKey];
-        }
-    });
+        document.querySelectorAll('[data-price]').forEach((el) => {
+            const productKey = el.getAttribute('data-price');
+            if (productPrices[productKey]) {
+                el.textContent = productPrices[productKey];
+            }
+        });
+    }
 
 });
