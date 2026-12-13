@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", async () => {
 
+    const WHATSAPP_PHONE = "77012184040";
+
     // Аудармаларды бөлек JSON файлынан жүктеу
     let translations;
     try {
@@ -45,6 +47,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             const key = element.getAttribute('data-i18n-placeholder');
             if (translations[lang] && translations[lang][key]) {
                 element.setAttribute('placeholder', translations[lang][key]);
+            }
+        });
+
+        // meta content атрибуттарын тілге сай ауыстыру
+        document.querySelectorAll('[data-i18n-content]').forEach(metaEl => {
+            const key = metaEl.getAttribute('data-i18n-content');
+            if (translations[lang] && translations[lang][key]) {
+                metaEl.setAttribute('content', translations[lang][key]);
             }
         });
 
@@ -151,7 +161,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     /* =====================================================
        ABOUT MODAL (Компания туралы модальды терезе)
     ===================================================== */
-    const openAboutBtn = document.getElementById('openAboutModal');
+    const openAboutBtns = document.querySelectorAll('.js-open-about-modal');
     const closeAboutBtn = document.getElementById('closeAboutModal');
     const closeAboutOverlay = document.getElementById('closeAboutOverlay');
 
@@ -162,12 +172,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.body.style.overflow = '';
     }
 
-    if (aboutModal && openAboutBtn) {
-        openAboutBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            aboutModal.classList.add('active');
-            aboutModal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
+    if (aboutModal && openAboutBtns.length > 0) {
+        openAboutBtns.forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                aboutModal.classList.add('active');
+                aboutModal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            });
         });
 
         closeAboutBtn?.addEventListener('click', closeAboutModal);
@@ -421,61 +433,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     /* =====================================================
-       REQUEST FORM (Беттегі форма + Модалка формасы -> /api/leads)
+       REQUEST FORM (Беттегі форма + Модалка формасы -> WhatsApp)
     ===================================================== */
-    // Сервер іске қосылғанда "/api" деп қоясың
-    const API_BASE_URL = "";
-
     function normalizePhone(rawPhone) {
         return String(rawPhone || "").trim();
-    }
-
-    async function solveAltchaChallenge(challengeData) {
-        if (!challengeData || challengeData.algorithm !== "SHA-256") return null;
-        if (!globalThis.crypto?.subtle) return null;
-
-        const encoder = new TextEncoder();
-        const startTime = Date.now();
-        const maxNumber = Math.max(0, Number(challengeData.maxnumber) || 0);
-
-        for (let num = 0; num <= maxNumber; num++) {
-            const digest = await crypto.subtle.digest(
-                "SHA-256",
-                encoder.encode(`${challengeData.salt}${num}`)
-            );
-            const hex = Array.from(new Uint8Array(digest))
-                .map((b) => b.toString(16).padStart(2, "0"))
-                .join("");
-
-            if (hex === challengeData.challenge) {
-                return btoa(
-                    JSON.stringify({
-                        algorithm: challengeData.algorithm,
-                        challenge: challengeData.challenge,
-                        number: num,
-                        salt: challengeData.salt,
-                        signature: challengeData.signature,
-                        took: Date.now() - startTime,
-                    })
-                );
-            }
-        }
-        return null;
-    }
-
-    async function getAltchaPayloadIfAvailable() {
-        if (!API_BASE_URL) return null;
-        try {
-            const res = await fetch(`${API_BASE_URL}/leads/challenge`, {
-                method: "GET",
-                cache: "no-store",
-            });
-            if (!res.ok) return null;
-            const challengeData = await res.json();
-            return await solveAltchaChallenge(challengeData);
-        } catch {
-            return null;
-        }
     }
 
     function bindLeadForm(formEl, { closeOnSuccess = false } = {}) {
@@ -493,11 +454,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             });
         });
 
-        formEl.addEventListener("submit", async (event) => {
+        formEl.addEventListener("submit", (event) => {
             event.preventDefault();
 
             const currentLang = localStorage.getItem("selectedLang") || "kk";
-            const submitBtn = formEl.querySelector('button[type="submit"]');
 
             const formData = new FormData(formEl);
             const name = String(formData.get("name") || "").trim();
@@ -506,7 +466,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const selectedProducts = Array.from(
                 formEl.querySelectorAll('input[name="products"]:checked')
-            ).map((cb) => cb.value);
+            ).map((cb) => {
+                const labelText = cb.closest("label")?.textContent?.trim();
+                return labelText || cb.value;
+            });
 
             if (!name || !phone) {
                 alert(
@@ -517,66 +480,28 @@ document.addEventListener("DOMContentLoaded", async () => {
                 return;
             }
 
-            if (submitBtn) submitBtn.disabled = true;
+            const noneText = currentLang === "kk" ? "Көрсетілмеген" : "Не указано";
+            const noMsgText = currentLang === "kk" ? "Жоқ" : "Нет";
+            const productsStr = selectedProducts.length > 0 ? selectedProducts.join(", ") : noneText;
 
-            try {
-                const altchaPayload = await getAltchaPayloadIfAvailable();
+            const text = currentLang === "kk"
+                ? `Сәлеметсіз бе! Сайттан жаңа өтінім (БиоВет):\n\n` +
+                  `Аты-жөні: ${name}\n` +
+                  `Телефон: ${phone}\n` +
+                  `Таңдаған өнім(дер): ${productsStr}\n` +
+                  `Хабарлама: ${message || noMsgText}`
+                : `Здравствуйте! Новая заявка с сайта (БиоВет):\n\n` +
+                  `Имя: ${name}\n` +
+                  `Телефон: ${phone}\n` +
+                  `Выбранный продукт(ы): ${productsStr}\n` +
+                  `Сообщение: ${message || noMsgText}`;
 
-                const payload = {
-                    name,
-                    phone,
-                    products: selectedProducts,
-                    message,
-                    lang: currentLang,
-                    ...(altchaPayload ? { altcha: altchaPayload } : {}),
-                };
+            const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
 
-                if (!API_BASE_URL) {
-                    console.log("[DEV] /leads payload:", payload);
-                    alert(
-                        currentLang === "kk"
-                            ? "Консольге шығарылды. Сервер қосылған соң нақты жіберіледі."
-                            : "Данные заявки выведены в консоль. После подключения сервера отправка пойдет."
-                    );
-                    formEl.reset();
-                    formEl.querySelectorAll('input[name="products"]').forEach((cb) => (cb.checked = false));
-                    if (closeOnSuccess) closeOrderModal();
-                    return;
-                }
-
-                const response = await fetch(`${API_BASE_URL}/leads`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(payload),
-                });
-
-                if (response.ok) {
-                    alert(
-                        currentLang === "kk"
-                            ? "Рахмет! Өтініміңіз сәтті жіберілді. Жақын арада сізбен хабарласамыз."
-                            : "Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время."
-                    );
-                    formEl.reset();
-                    formEl.querySelectorAll('input[name="products"]').forEach((cb) => (cb.checked = false));
-                    if (closeOnSuccess) closeOrderModal();
-                } else {
-                    alert(
-                        currentLang === "kk"
-                            ? "Қате орын алды. Кейінірек қайталап көріңіз."
-                            : "Произошла ошибка. Попробуйте позже."
-                    );
-                }
-            } catch (error) {
-                alert(
-                    currentLang === "kk"
-                        ? "Байланыс қатесі. Интернет қосылымын тексеріңіз."
-                        : "Ошибка связи. Проверьте интернет-соединение."
-                );
-            } finally {
-                if (submitBtn) submitBtn.disabled = false;
-            }
+            formEl.reset();
+            formEl.querySelectorAll('input[name="products"]').forEach((cb) => (cb.checked = false));
+            if (closeOnSuccess) closeOrderModal();
         });
     }
 

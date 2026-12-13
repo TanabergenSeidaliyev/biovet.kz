@@ -82,10 +82,10 @@
 
 
             <!-- Lang Switcher & Header button -->
-            <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="header__controls">
                 <div class="lang-switcher">
-                    <button id="btn-kk" onclick="changeLanguage('kk')" class="active">KZ</button>
-                    <button id="btn-ru" onclick="changeLanguage('ru')">RU</button>
+                    <button type="button" id="btn-kk" onclick="changeLanguage('kk')" class="active">KZ</button>
+                    <button type="button" id="btn-ru" onclick="changeLanguage('ru')">RU</button>
                 </div>
 
                 <a href="#request" class="header__button" data-i18n="header_btn">
@@ -95,7 +95,7 @@
 
 
             <!-- Mobile menu button -->
-            <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню">
+            <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню">
                 ☰
             </button>
 
@@ -161,7 +161,7 @@
                             <span>→</span>
                         </a>
 
-                        <a href="#about" class="button button--outline" id="openAboutModal" data-i18n="hero_btn_about">
+                        <a href="#about" class="button button--outline js-open-about-modal" data-i18n="hero_btn_about">
                             Узнать больше о компании
                         </a>
 
@@ -312,7 +312,8 @@
                     <article class="product-card">
                         <div class="product-card__image">
                             <span class="product-card__badge" data-i18n="in_stock">В наличии</span>
-                            <img src="images/ivomek.jpg" alt="Ивомек" loading="lazy">
+                            <img src="images/ivomek.jpg" alt="Ивомек ветеринарлық препараты 100 мл — ҒӨО БиоВет Алматы"
+                                loading="lazy">
                         </div>
 
                         <div class="product-card__content">
@@ -378,7 +379,10 @@
 
                             <div class="product-card__footer">
                                 <div class="product-card__price">
-                                    <span class="price-label" data-i18n="price_label">Цена</span>
+                                    <div class="price-info"><span class="price-label"
+                                            data-i18n="price_label">Цена</span>
+                                        <span class="price-unit" data-i18n="per_vial_2">(за 1 шприц-туб)</span>
+                                    </div>
                                     <span class="price-value" data-price="ivergel"></span>
                                 </div>
 
@@ -386,7 +390,6 @@
                                     class="button button--primary product-card__btn" data-i18n="order">
                                     Заказать
                                 </button>
-                                </a>
                             </div>
                         </div>
                     </article>
@@ -511,7 +514,10 @@
 
                             <div class="product-card__footer">
                                 <div class="product-card__price">
-                                    <span class="price-label" data-i18n="price_label">Цена</span>
+                                    <div class="price-info">
+                                        <span class="price-label" data-i18n="price_label">Цена</span>
+                                        <span class="price-unit" data-i18n="per_vial_3">(за 1 пластинку)</span>
+                                    </div>
                                     <span class="price-value" data-price="fenazol"></span>
                                 </div>
 
@@ -551,7 +557,11 @@
 
                             <div class="product-card__footer">
                                 <div class="product-card__price">
-                                    <span class="price-label" data-i18n="price_label">Цена</span>
+                                    <div class="price-info">
+                                        <span class="price-label" data-i18n="price_label">Цена</span>
+                                        <span class="price-unit" data-i18n="per_vial_4">(за 1 литр)</span>
+                                    </div>
+
                                     <span class="price-value" data-price="glac"></span>
                                 </div>
 
@@ -593,7 +603,10 @@
 
                             <div class="product-card__footer">
                                 <div class="product-card__price">
-                                    <span class="price-label" data-i18n="price_label">Цена</span>
+                                    <div class="price-info">
+                                        <span class="price-label" data-i18n="price_label">Цена</span>
+                                        <span class="price-unit" data-i18n="per_vial_2">(за 1 шприц-туб)</span>
+                                    </div>
                                     <span class="price-value" data-price="oftalmovet"></span>
                                 </div>
 
@@ -706,8 +719,7 @@
                         aria-label="Закрыть">&times;</button>
                     <h2 data-i18n="order_modal_title">Оформить заказ</h2>
 
-                    <form class="request-form" id="modalRequestForm"
-                        style="padding: 0; background: transparent; border: 0;">
+                    <form class="request-form modal-request-form" id="modalRequestForm">
                         <div class="form-group">
                             <label for="modalName" data-i18n="form_name">Ваше имя</label>
                             <input type="text" id="modalName" name="name" placeholder="Введите имя"
@@ -721,34 +733,41 @@
 
                         <div class="form-group">
                             <label data-i18n="form_prod">Интересующий продукт</label>
-                            <div class="product-checkboxes"
-                                style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; max-height: 160px; overflow-y: auto; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--white);">
+                            <div class="product-checkboxes product-checkboxes--modal">
                                 <label>
-                                    <input type="checkbox" name="products" value="ivomek"> Ивомек
+                                    <input type="checkbox" name="products" value="ivomek"> <span
+                                        data-i18n="p1_title">Ивомек</span>
                                 </label>
                                 <label>
-                                    <input type="checkbox" name="products" value="ivergel"> Ивергель
+                                    <input type="checkbox" name="products" value="ivergel"> <span
+                                        data-i18n="p2_title">Ивергель</span>
                                 </label>
                                 <label>
-                                    <input type="checkbox" name="products" value="ketozol"> Кетозол
+                                    <input type="checkbox" name="products" value="ketozol"> <span
+                                        data-i18n="p3_title">Кетозол</span>
                                 </label>
                                 <label>
-                                    <input type="checkbox" name="products" value="levotetrin"> Левотетрин
+                                    <input type="checkbox" name="products" value="levotetrin"> <span
+                                        data-i18n="p4_title">Левотетрин</span>
                                 </label>
                                 <label>
-                                    <input type="checkbox" name="products" value="glac"> Глак
+                                    <input type="checkbox" name="products" value="glac"> <span
+                                        data-i18n="p6_title">Глак</span>
                                 </label>
                                 <label>
-                                    <input type="checkbox" name="products" value="fenazol"> Феназол
+                                    <input type="checkbox" name="products" value="fenazol"> <span
+                                        data-i18n="p5_title">Феназол</span>
                                 </label>
                                 <label>
-                                    <input type="checkbox" name="products" value="oftalmovet"> Офтальмовет
+                                    <input type="checkbox" name="products" value="oftalmovet"> <span
+                                        data-i18n="p7_title">Офтальмовет</span>
                                 </label>
                                 <label>
-                                    <input type="checkbox" name="products" value="tuberkulin"> Туберкулин
+                                    <input type="checkbox" name="products" value="tuberkulin"> <span
+                                        data-i18n="p8_title">Туберкулин</span>
                                 </label>
                                 <label>
-                                    <input type="checkbox" name="products" value="myt_loshadei"><span
+                                    <input type="checkbox" name="products" value="myt_loshadei"> <span
                                         data-i18n="p9_title">Вакцина против мыта лошадей</span>
                                 </label>
                             </div>
@@ -777,7 +796,7 @@
             <div class="container about__grid">
 
                 <div class="about__image">
-                    <img src="images/biovet-logo-1.jpg" alt="Прои">
+                    <img src="images/biovet-logo-1.jpg" alt="ТОО НПЦ БиоВет">
                 </div>
 
 
@@ -828,7 +847,8 @@
                     </div>
 
 
-                    <button type="button" class="button button--primary" id="openAboutModal" data-i18n="about_btn">
+                    <button type="button" class="button button--primary js-open-about-modal" id="openAboutModal"
+                        data-i18n="about_btn">
                         Подробнее о компании
                     </button>
 
@@ -841,7 +861,7 @@
             <div class="modal" id="aboutModal">
                 <div class="modal__overlay" id="closeAboutOverlay"></div>
                 <div class="modal__content">
-                    <button class="modal__close" id="closeAboutModal">&times;</button>
+                    <button type="button" class="modal__close" id="closeAboutModal">&times;</button>
                     <h2 data-i18n="about_modal_title">О компании ТОО НПЦ «БиоВет»</h2>
                     <div class="modal__body">
                         <p data-i18n="about_modal_p1">
@@ -1029,10 +1049,17 @@
 
                         <p class="news-modal__body" id="newsModalBody"></p>
 
-                        <a href="#contacts" id="newsModalContactBtn" class="button button--primary"
-                            data-i18n="news_modal_contact_btn">
-                            Связаться
-                        </a>
+                        <div class="modal__actions">
+                            <a href="#contacts" id="newsModalContactBtn" class="button button--primary"
+                                data-i18n="news_modal_contact_btn">
+                                Связаться
+                            </a>
+
+                            <a href="https://wa.me/77012184040" target="_blank" rel="noopener noreferrer"
+                                class="button button--whatsapp" data-i18n="whatsapp_call_btn">
+                                WhatsApp: +7 (701) 218-40-40
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1105,6 +1132,10 @@
                     <div class="contact-item">
                         <strong data-i18n="cont_phone">Телефон</strong>
                         <a href="tel:+77012184040">+7 (701) 218-40-40</a>
+                        <a href="https://wa.me/77012184040" target="_blank" rel="noopener noreferrer"
+                            class="button button--whatsapp contact-whatsapp-btn" data-i18n="whatsapp_call_btn">
+                            WhatsApp: +7 (701) 218-40-40
+                        </a>
                     </div>
 
 
@@ -1142,52 +1173,42 @@
                     <div class="form-group">
                         <label data-i18n="form_prod">Интересующий продукт (можно выбрать несколько)</label>
 
-                        <div class="product-checkboxes"
-                            style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; max-height: 180px; overflow-y: auto; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--white);">
-                            <label
-                                style="display: flex; align-items: center; gap: 10px; font-weight: normal; cursor: pointer;">
-                                <input type="checkbox" name="products" value="ivomek"
-                                    style="width: 18px; height: 18px; cursor: pointer;"> Ивомек
+                        <div class="product-checkboxes">
+                            <label>
+                                <input type="checkbox" name="products" value="ivomek"> <span
+                                    data-i18n="p1_title">Ивомек</span>
                             </label>
-                            <label
-                                style="display: flex; align-items: center; gap: 10px; font-weight: normal; cursor: pointer;">
-                                <input type="checkbox" name="products" value="ivergel"
-                                    style="width: 18px; height: 18px; cursor: pointer;"> Ивергель
+                            <label>
+                                <input type="checkbox" name="products" value="ivergel"> <span
+                                    data-i18n="p2_title">Ивергель</span>
                             </label>
-                            <label
-                                style="display: flex; align-items: center; gap: 10px; font-weight: normal; cursor: pointer;">
-                                <input type="checkbox" name="products" value="ketozol"
-                                    style="width: 18px; height: 18px; cursor: pointer;"> Кетозол
+                            <label>
+                                <input type="checkbox" name="products" value="ketozol"> <span
+                                    data-i18n="p3_title">Кетозол</span>
                             </label>
-                            <label
-                                style="display: flex; align-items: center; gap: 10px; font-weight: normal; cursor: pointer;">
-                                <input type="checkbox" name="products" value="levotetrin"
-                                    style="width: 18px; height: 18px; cursor: pointer;"> Левотетрин
+                            <label>
+                                <input type="checkbox" name="products" value="levotetrin"> <span
+                                    data-i18n="p4_title">Левотетрин</span>
                             </label>
-                            <label
-                                style="display: flex; align-items: center; gap: 10px; font-weight: normal; cursor: pointer;">
-                                <input type="checkbox" name="products" value="glac"
-                                    style="width: 18px; height: 18px; cursor: pointer;"> Глак
+                            <label>
+                                <input type="checkbox" name="products" value="glac"> <span
+                                    data-i18n="p6_title">Глак</span>
                             </label>
-                            <label
-                                style="display: flex; align-items: center; gap: 10px; font-weight: normal; cursor: pointer;">
-                                <input type="checkbox" name="products" value="fenazol"
-                                    style="width: 18px; height: 18px; cursor: pointer;"> Феназол
+                            <label>
+                                <input type="checkbox" name="products" value="fenazol"> <span
+                                    data-i18n="p5_title">Феназол</span>
                             </label>
-                            <label
-                                style="display: flex; align-items: center; gap: 10px; font-weight: normal; cursor: pointer;">
-                                <input type="checkbox" name="products" value="oftalmovet"
-                                    style="width: 18px; height: 18px; cursor: pointer;"> Офтальмовет
+                            <label>
+                                <input type="checkbox" name="products" value="oftalmovet"> <span
+                                    data-i18n="p7_title">Офтальмовет</span>
                             </label>
-                            <label
-                                style="display: flex; align-items: center; gap: 10px; font-weight: normal; cursor: pointer;">
-                                <input type="checkbox" name="products" value="tuberkulin"
-                                    style="width: 18px; height: 18px; cursor: pointer;"> Туберкулин
+                            <label>
+                                <input type="checkbox" name="products" value="tuberkulin"> <span
+                                    data-i18n="p8_title">Туберкулин</span>
                             </label>
-                            <label
-                                style="display: flex; align-items: center; gap: 10px; font-weight: normal; cursor: pointer;">
-                                <input type="checkbox" name="products" value="myt_loshadei"
-                                    style="width: 18px; height: 18px; cursor: pointer;"> Вакцина против мыта лошадей
+                            <label>
+                                <input type="checkbox" name="products" value="myt_loshadei"> <span
+                                    data-i18n="p9_title">Вакцина против мыта лошадей</span>
                             </label>
                         </div>
                     </div>

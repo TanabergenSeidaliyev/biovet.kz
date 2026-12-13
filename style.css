@@ -177,6 +177,15 @@ select {
     background: var(--primary-dark);
 }
 
+.button--whatsapp {
+    color: var(--white);
+    background: var(--success);
+}
+
+.button--whatsapp:hover {
+    background: var(--success-dark);
+}
+
 .button--outline {
     color: var(--white);
     border: 1px solid rgba(255, 255, 255, 0.7);
@@ -213,6 +222,12 @@ select {
     align-items: center;
     justify-content: space-between;
     gap: 30px;
+}
+
+.header__controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
 
@@ -1314,6 +1329,19 @@ select {
     color: var(--primary);
 }
 
+.contact-item a.contact-whatsapp-btn {
+    margin-top: 10px;
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: 14px;
+    color: var(--white);
+    align-self: flex-start;
+}
+
+.contact-item a.contact-whatsapp-btn:hover {
+    color: var(--white);
+}
+
 
 /* =========================================================
    FORM
@@ -1326,6 +1354,12 @@ select {
 
     border: 1px solid var(--border);
     border-radius: var(--radius);
+}
+
+.modal-request-form {
+    padding: 0;
+    background: transparent;
+    border: 0;
 }
 
 .form-group {
@@ -1393,6 +1427,10 @@ select {
     border: 1px solid var(--border);
     border-radius: 6px;
     background: var(--white);
+}
+
+.product-checkboxes--modal {
+    max-height: 160px;
 }
 
 .product-checkboxes label {
@@ -1583,6 +1621,13 @@ select {
     color: var(--text);
     font-size: 15px;
     line-height: 1.6;
+}
+
+.modal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
 }
 
 .news-modal__gallery {
