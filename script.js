@@ -523,13 +523,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         myt_loshadei: "3 000 ₸"
     };
 
-    function renderProductPrices() {
         document.querySelectorAll('[data-price]').forEach((el) => {
             const productKey = el.getAttribute('data-price');
             if (productPrices[productKey]) {
                 el.textContent = productPrices[productKey];
             }
         });
-    }
+    
 
 });
