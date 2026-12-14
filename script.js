@@ -517,7 +517,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         ketozol: "1 500 ₸",
         levotetrin: "1 500 ₸",
         fenazol: "700 ₸",
-        glac: "5 000 ₸",
+        glac: "3 000 ₸",
         oftalmovet: "700 ₸",
         tuberkulin: "5 000 ₸",
         myt_loshadei: "3 000 ₸"
