@@ -1545,19 +1545,182 @@ select {
     cursor: pointer;
 }
 
-.whatsapp-icon {
+.whatsapp-logo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 10px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #d9dee7;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    transition: all 0.2s ease;
+}
+
+.whatsapp-logo-btn__icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #25d366;
+    color: #ffffff;
     flex-shrink: 0;
 }
 
-.whatsapp-icon svg {
-    width: 20px;
-    height: 20px;
-    display: block;
+.whatsapp-logo-btn__text {
+    color: #111111;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.4px;
+}
+
+.whatsapp-logo-btn:hover {
+    border-color: #25d366;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 16px rgba(37, 211, 102, 0.18);
+}
+
+.instagram-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 10px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #d9dee7;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    transition: all 0.2s ease;
+}
+
+.instagram-pill-btn__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.instagram-pill-btn__text {
+    color: #111111;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.4px;
+}
+
+.instagram-pill-btn:hover {
+    border-color: #d6249f;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 16px rgba(214, 36, 159, 0.16);
+}
+
+.tiktok-badge-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #f5f5f5;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    transition: all 0.2s ease;
+}
+
+.tiktok-logo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: all 0.2s ease;
+}
+
+.tiktok-logo-btn__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #0b0b0c;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.tiktok-logo-btn__text {
+    color: #0b0b0c;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.4px;
+}
+
+.tiktok-logo-btn:hover {
+    border-color: #0b0b0c;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(11, 11, 12, 0.12);
+}
+
+.youtube-logo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #d9dee7;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    transition: all 0.2s ease;
+}
+
+.youtube-logo-btn__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1;
+    letter-spacing: -0.5px;
+}
+
+.youtube-logo-btn__you {
+    color: #111111;
+}
+
+.youtube-logo-btn__tube {
+    display: inline-block;
+    background: #e62117;
+    color: #ffffff;
+    padding: 5px 8px;
+    border-radius: 8px;
+}
+
+.youtube-logo-btn:hover {
+    border-color: #e62117;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 16px rgba(230, 33, 23, 0.16);
 }
 
 /* =========================================================
