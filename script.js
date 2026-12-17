@@ -532,3 +532,175 @@ document.addEventListener("DOMContentLoaded", async () => {
     
 
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('carouselTrack');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    const dotsContainer = document.getElementById('carouselDots');
+    const carousel = document.getElementById('miniCarousel');
+
+    if (!track || !prevBtn || !nextBtn || !dotsContainer) return;
+
+    const originalSlides = Array.from(track.querySelectorAll('.mini-carousel__slide'));
+    const totalSlides = originalSlides.length;
+
+    if (totalSlides === 0) return;
+
+    // Шексіз цикл үшін бірінші және соңғы слайдтың көшірмесін жасау
+    const firstClone = originalSlides[0].cloneNode(true);
+    const lastClone = originalSlides[totalSlides - 1].cloneNode(true);
+
+    track.appendChild(firstClone);
+    track.insertBefore(lastClone, originalSlides[0]);
+
+    let currentIndex = 1; // Клоннан кейінгі нақты 1-слайдтан бастаймыз
+    let isTransitioning = false;
+    let autoPlayTimer;
+
+    // Нүктелерді тек нақты слайдтар санына қарай жасау
+    originalSlides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'mini-carousel__dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Слайд ${idx + 1}`);
+        dot.addEventListener('click', () => {
+            if (isTransitioning) return;
+            currentIndex = idx + 1;
+            moveToSlide();
+            resetAutoPlay();
+        });
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll('.mini-carousel__dot');
+
+    // Бастапқы қалыпқа келтіру (анимациясыз)
+    track.style.transition = 'none';
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+    function updateDots() {
+        let dotIndex = currentIndex - 1;
+        if (currentIndex === 0) dotIndex = totalSlides - 1;
+        if (currentIndex === totalSlides + 1) dotIndex = 0;
+
+        dots.forEach((dot, idx) => {
+            dot.classList.toggle('active', idx === dotIndex);
+        });
+    }
+
+    function moveToSlide() {
+        isTransitioning = true;
+        track.style.transition = 'transform 0.45s ease-in-out';
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        updateDots();
+    }
+
+    // Анимация біткенде клоннан нақты слайдқа білдірмей ауысу
+    track.addEventListener('transitionend', () => {
+        isTransitioning = false;
+        if (currentIndex === totalSlides + 1) {
+            track.style.transition = 'none';
+            currentIndex = 1;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        } else if (currentIndex === 0) {
+            track.style.transition = 'none';
+            currentIndex = totalSlides;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+    });
+
+    nextBtn.addEventListener('click', () => {
+        if (isTransitioning) return;
+        currentIndex++;
+        moveToSlide();
+        resetAutoPlay();
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (isTransitioning) return;
+        currentIndex--;
+        moveToSlide();
+        resetAutoPlay();
+    });
+
+    function startAutoPlay() {
+        autoPlayTimer = setInterval(() => {
+            if (isTransitioning) return;
+            currentIndex++;
+            moveToSlide();
+        }, 10000); // 10 секунд сайын ауысады
+    }
+
+    function resetAutoPlay() {
+        clearInterval(autoPlayTimer);
+        startAutoPlay();
+    }
+
+    carousel.addEventListener('mouseenter', () => clearInterval(autoPlayTimer));
+    carousel.addEventListener('mouseleave', startAutoPlay);
+
+    startAutoPlay();
+
+    // =========================
+    // LIGHTBOX (суретті үлкейтіп ашу)
+    // =========================
+    const lightbox = document.getElementById('galleryLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+
+    if (lightbox && lightboxImg) {
+        const allImages = originalSlides.map((slide) => slide.querySelector('img'));
+        let lightboxIndex = 0;
+
+        function openLightbox(index) {
+            lightboxIndex = (index + allImages.length) % allImages.length;
+            const img = allImages[lightboxIndex];
+            if (!img) return;
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt || '';
+            lightbox.classList.add('is-open');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden'; // Артқы бет жылжымай тұруы үшін
+            clearInterval(autoPlayTimer);
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('is-open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            startAutoPlay();
+        }
+
+        // Клондалған суреттерді қосқанда барлық слайдтарға click қосу
+        track.addEventListener('click', (e) => {
+            const clickedImg = e.target.closest('.mini-carousel__slide img');
+            if (!clickedImg) return;
+            const src = clickedImg.getAttribute('src');
+            const foundIndex = allImages.findIndex((img) => img && img.getAttribute('src') === src);
+            if (foundIndex !== -1) {
+                openLightbox(foundIndex);
+            }
+        });
+
+        lightboxClose?.addEventListener('click', closeLightbox);
+        lightboxPrev?.addEventListener('click', () => openLightbox(lightboxIndex - 1));
+        lightboxNext?.addEventListener('click', () => openLightbox(lightboxIndex + 1));
+
+        // Сыртқы қара фонды басқанда жабу
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Пернетақта арқылы басқару
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('is-open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') openLightbox(lightboxIndex + 1);
+            if (e.key === 'ArrowLeft') openLightbox(lightboxIndex - 1);
+        });
+    }
+});
+
