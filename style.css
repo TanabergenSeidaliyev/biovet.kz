@@ -1433,6 +1433,181 @@ select {
     font-size: 13px;
 }
 
+/* Сол жақ бағанда логотип пен көрме каруселін қатар/қабаттап орналастыру */
+.about__image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.about__image > img {
+    max-width: 420px;
+    height: auto;
+}
+
+.about-events-carousel {
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--light);
+    border: 1px solid var(--border);
+}
+
+.about-events-carousel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.about-events-carousel__head span {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--dark);
+}
+
+.about-events-carousel__controls {
+    display: flex;
+    gap: 8px;
+}
+
+.about-events-carousel__controls button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--dark);
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.about-events-carousel__controls button:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.about-events-carousel__viewport {
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.about-events-carousel__track {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+    touch-action: pan-y;
+}
+
+.about-events-carousel__slide {
+    min-width: 100%;
+    height: 230px;
+}
+
+.about-events-carousel__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.about-events-carousel__dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.about-events-carousel__dot {
+    width: 8px;
+    height: 8px;
+    border: none;
+    border-radius: 50%;
+    background: #cbd5e1;
+    cursor: pointer;
+    padding: 0;
+    transition: var(--transition);
+}
+
+.about-events-carousel__dot.active {
+    width: 20px;
+    border-radius: 999px;
+    background: var(--primary);
+}
+
+@media (max-width: 768px) {
+    .about__image > img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .about-events-carousel__slide {
+        height: 190px;
+    }
+}
+
+/* «Ғылым қоры» АҚ қаржыландыру карточкасы */
+.science-fund-card {
+    margin: 28px 0;
+    padding: 32px 24px;
+    border-radius: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(16, 42, 67, 0.05);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.science-fund-card__logo {
+    width: auto;
+    max-width: 170px;
+    height: auto;
+    margin-bottom: 18px;
+    object-fit: contain;
+}
+
+.science-fund-card__title {
+    margin: 0 0 12px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0b0b0c;
+}
+
+.science-fund-card__subtitle {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #102a43;
+}
+
+.science-fund-card__tagline {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text);
+}
+
+@media (max-width: 768px) {
+    .science-fund-card {
+        padding: 24px 18px;
+    }
+
+    .science-fund-card__logo {
+        max-width: 140px;
+    }
+
+    .science-fund-card__title {
+        font-size: 22px;
+    }
+}
+
 
 /* =========================================================
    PRODUCTION
@@ -2563,7 +2738,7 @@ select {
         align-items: center;
         justify-content: center;
     }
-    
+
     .mobile-menu {
         top: 70px;
         max-height: calc(100vh - 70px);

@@ -754,6 +754,80 @@ document.addEventListener("DOMContentLoaded", async () => {
     bindLeadForm(document.getElementById("requestForm"), { closeOnSuccess: false });
     bindLeadForm(document.getElementById("modalRequestForm"), { closeOnSuccess: true });
 
+    // =========================
+    // О КОМПАНИИ: ФОРУМ ЖӘНЕ КӨРМЕ КАРУСЕЛІ
+    // =========================
+    const eventsTrack = document.getElementById("aboutEventsTrack");
+    const eventsPrev = document.getElementById("aboutEventsPrev");
+    const eventsNext = document.getElementById("aboutEventsNext");
+    const eventsDotsBox = document.getElementById("aboutEventsDots");
+
+    if (eventsTrack && eventsPrev && eventsNext && eventsDotsBox) {
+        const eventSlides = Array.from(eventsTrack.querySelectorAll(".about-events-carousel__slide"));
+        const eventCount = eventSlides.length;
+
+        if (eventCount > 0) {
+            let eventIndex = 0;
+
+            eventSlides.forEach((_, idx) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "about-events-carousel__dot" + (idx === 0 ? " active" : "");
+                dot.setAttribute("aria-label", `Көрме суреті ${idx + 1}`);
+                dot.addEventListener("click", () => {
+                    eventIndex = idx;
+                    renderEventSlide();
+                });
+                eventsDotsBox.appendChild(dot);
+            });
+
+            const eventDots = Array.from(eventsDotsBox.querySelectorAll(".about-events-carousel__dot"));
+
+            function renderEventSlide() {
+                eventsTrack.style.transform = `translateX(-${eventIndex * 100}%)`;
+                eventDots.forEach((dot, idx) => {
+                    dot.classList.toggle("active", idx === eventIndex);
+                });
+            }
+
+            eventsNext.addEventListener("click", () => {
+                eventIndex = (eventIndex + 1) % eventCount;
+                renderEventSlide();
+            });
+
+            eventsPrev.addEventListener("click", () => {
+                eventIndex = (eventIndex - 1 + eventCount) % eventCount;
+                renderEventSlide();
+            });
+
+            let evStartX = 0;
+            eventsTrack.addEventListener(
+                "touchstart",
+                (e) => {
+                    if (e.touches.length === 1) evStartX = e.touches[0].clientX;
+                },
+                { passive: true }
+            );
+
+            eventsTrack.addEventListener(
+                "touchend",
+                (e) => {
+                    if (e.changedTouches.length !== 1) return;
+                    const diffX = e.changedTouches[0].clientX - evStartX;
+                    if (Math.abs(diffX) > 40) {
+                        if (diffX < 0) {
+                            eventIndex = (eventIndex + 1) % eventCount;
+                        } else {
+                            eventIndex = (eventIndex - 1 + eventCount) % eventCount;
+                        }
+                        renderEventSlide();
+                    }
+                },
+                { passive: true }
+            );
+        }
+    }
+
     /* =====================================================
        БАҒАЛАРДЫ БІРЫҢҒАЙ БАСҚАРУ
     ===================================================== */

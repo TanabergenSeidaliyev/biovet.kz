@@ -864,8 +864,36 @@
 
                 <div class="about__image">
                     <img src="images/biovet-logo-1.jpg" alt="ТОО НПЦ БиоВет">
-                </div>
 
+                    <div class="about-events-carousel" id="aboutEventsCarousel">
+                        <div class="about-events-carousel__head">
+                            <span data-i18n="about_events_title">Форумы и выставки</span>
+                            <div class="about-events-carousel__controls">
+                                <button type="button" id="aboutEventsPrev" aria-label="Алдыңғы">❮</button>
+                                <button type="button" id="aboutEventsNext" aria-label="Келесі">❯</button>
+                            </div>
+                        </div>
+
+                        <div class="about-events-carousel__viewport">
+                            <div class="about-events-carousel__track" id="aboutEventsTrack">
+                                <div class="about-events-carousel__slide">
+                                    <img src="images/event-1.jpg" alt="Форум және көрме 1" loading="lazy">
+                                </div>
+                                <div class="about-events-carousel__slide">
+                                    <img src="images/event-2.jpg" alt="Форум және көрме 2" loading="lazy">
+                                </div>
+                                <div class="about-events-carousel__slide">
+                                    <img src="images/event-3.jpg" alt="Форум және көрме 3" loading="lazy">
+                                </div>
+                                <div class="about-events-carousel__slide">
+                                    <img src="images/event-4.jpg" alt="Форум және көрме 4" loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-events-carousel__dots" id="aboutEventsDots"></div>
+                    </div>
+                </div>
 
                 <div class="about__content">
 
@@ -913,6 +941,25 @@
 
                     </div>
 
+
+                    
+                    <!-- Қолдау / Серіктестік ықшам блогы -->
+                    <div class="science-fund-card">
+                        <img src="images/science-fund-logo.webp" alt="Ғылым қоры / Фонд науки"
+                            class="science-fund-card__logo" loading="lazy">
+
+                        <h3 class="science-fund-card__title" data-i18n="sf_title">
+                            Профинансировано<br>АО «Фонд науки»
+                        </h3>
+
+                        <p class="science-fund-card__subtitle" data-i18n="sf_subtitle">
+                            Продукт казахстанской науки
+                        </p>
+
+                        <p class="science-fund-card__tagline" data-i18n="sf_tagline">
+                            Инновации для здоровья нации
+                        </p>
+                    </div>
 
                     <button type="button" class="button button--primary js-open-about-modal" id="openAboutModal"
                         data-i18n="about_btn">
