@@ -702,5 +702,48 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'ArrowLeft') openLightbox(lightboxIndex - 1);
         });
     }
+    // =========================
+    // ТЕЛЕФОНМЕН СЫРҒЫТУ (TOUCH SWIPE)
+    // =========================
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isSwiping = false;
+    const swipeThreshold = 45; // Сырғыту сезімталдығы (px)
+
+    track.addEventListener(
+        'touchstart',
+        (e) => {
+            if (isTransitioning || e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            isSwiping = true;
+            clearInterval(autoPlayTimer);
+        },
+        { passive: true }
+    );
+
+    track.addEventListener(
+        'touchend',
+        (e) => {
+            if (!isSwiping || e.changedTouches.length !== 1) return;
+            isSwiping = false;
+
+            const deltaX = e.changedTouches[0].clientX - touchStartX;
+            const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+            // Тік скроллдан ажырату үшін көлденең қозғалыс басым болуы керек
+            if (Math.abs(deltaX) > swipeThreshold && Math.abs(deltaX) > Math.abs(deltaY)) {
+                if (deltaX < 0) {
+                    currentIndex++;
+                } else {
+                    currentIndex--;
+                }
+                moveToSlide();
+            }
+
+            resetAutoPlay();
+        },
+        { passive: true }
+    );
 });
 
