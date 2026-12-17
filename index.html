@@ -66,9 +66,9 @@
                     Продукция
                 </a>
 
-                <a href="#certificates" class="navigation__link" data-i18n="nav_certificates">
+                <!--<a href="#certificates" class="navigation__link" data-i18n="nav_certificates">
                     Сертификаты
-                </a>
+                </a>-->
 
                 <a href="#news" class="navigation__link" data-i18n="nav_news">
                     Новости
@@ -88,9 +88,12 @@
                     <button type="button" id="btn-ru" onclick="changeLanguage('ru')">RU</button>
                 </div>
 
-                <a href="#request" class="header__button" data-i18n="header_btn">
+                <!-- Header ішіндегі батырма -->
+                <button type="button" class="button button--primary" id="openOrderModal" data-open-order
+                    onclick="if (typeof openOrderModal === 'function') openOrderModal();" data-i18n="header_btn">
                     Оставить заявку
-                </a>
+                </button>
+
             </div>
 
 
@@ -112,13 +115,14 @@
         <a href="#home" data-i18n="nav_home">Главная</a>
         <a href="#about" data-i18n="nav_about">О компании</a>
         <a href="#products" data-i18n="nav_products">Продукция</a>
-        <a href="#certificates" data-i18n="nav_certificates">Сертификаты</a>
+        <!--<a href="#certificates" data-i18n="nav_certificates">Сертификаты</a> -->
         <a href="#news" data-i18n="nav_news">Новости</a>
         <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
 
-        <a href="#request" class="mobile-menu__button" data-i18n="header_btn">
+        <button type="button" class="mobile-menu__button" data-open-order
+            onclick="if (typeof openOrderModal === 'function') openOrderModal();" data-i18n="header_btn">
             Оставить заявку
-        </a>
+        </button>
 
     </div>
 
@@ -174,7 +178,7 @@
         </section>
 
         <!-- =========================
-             COROUCEL
+             CAROUSEL
         ========================== -->
 
         <section class="gallery-carousel-section section">
@@ -188,9 +192,7 @@
 
                 <div class="mini-carousel" id="miniCarousel">
                     <div class="mini-carousel__track" id="carouselTrack">
-                        <div class="mini-carousel__slide">
-                            <img src="images/biovet_1.jpg" alt="БиоВет 1" loading="lazy">
-                        </div>
+                        
                         <div class="mini-carousel__slide">
                             <img src="images/biovet_2.jpeg" alt="БиоВет 2" loading="lazy">
                         </div>
@@ -207,13 +209,13 @@
                             <img src="images/biovet_6.jpeg" alt="БиоВет 6" loading="lazy">
                         </div>
                         <div class="mini-carousel__slide">
-                            <img src="images/biovet_7.jpeg" alt="БиоВет 6" loading="lazy">
+                            <img src="images/biovet_7.jpeg" alt="БиоВет 7" loading="lazy">
                         </div>
                         <div class="mini-carousel__slide">
-                            <img src="images/biovet_8.jpeg" alt="БиоВет 6" loading="lazy">
+                            <img src="images/biovet_8.jpeg" alt="БиоВет 8" loading="lazy">
                         </div>
                         <div class="mini-carousel__slide">
-                            <img src="images/biovet_9.jpeg" alt="БиоВет 6" loading="lazy">
+                            <img src="images/biovet_9.jpeg" alt="БиоВет 9" loading="lazy">
                         </div>
                     </div>
 
@@ -924,10 +926,11 @@
 
 
             <!-- Компания туралы толық мәлімет беретін модальды терезе -->
-            <div class="modal" id="aboutModal">
+            <div class="modal" id="aboutModal" aria-hidden="true">
                 <div class="modal__overlay" id="closeAboutOverlay"></div>
                 <div class="modal__content">
-                    <button type="button" class="modal__close" id="closeAboutModal">&times;</button>
+                    <button type="button" class="modal__close" id="closeAboutModal"
+                        aria-label="Закрыть">&times;</button>
                     <h2 data-i18n="about_modal_title">О компании ТОО НПЦ «БиоВет»</h2>
                     <div class="modal__body">
                         <p data-i18n="about_modal_p1">
@@ -939,6 +942,11 @@
                             Наша главная цель — обеспечение животноводческих и птицеводческих хозяйств качественными,
                             эффективными и доступными препаратами, разработанными с учетом климато-географических
                             особенностей региона.
+                        </p>
+                        <p data-i18n="about_modal_science_fund">
+                            <strong>Поддержка науки:</strong> Часть научных разработок и внедрение продукции в практику
+                            осуществляются при поддержке АО «Фонд науки» в рамках коммерциализации результатов
+                            научной и научно-технической деятельности.
                         </p>
                         <p data-i18n="about_modal_p3">
                             <strong>Наши преимущества:</strong><br>
@@ -977,7 +985,8 @@
 
         <!-- =========================
              CERTIFICATES
-        ========================== --
+        ========================== -->
+        <!--
         <section class="certificates section" id="certificates">
 
             <div class="container">
@@ -1027,7 +1036,8 @@
 
             </div>
 
-        </section> -->
+        </section>
+        -->
 
 
         <!-- =========================
@@ -1370,7 +1380,7 @@
 
 
     <!-- =========================
-         FOOTER
+         FOOTER (5 COLUMNS)
     ========================== -->
     <footer class="footer">
 
@@ -1399,6 +1409,7 @@
             </div>
 
 
+            <!-- 1-баған: Компания -->
             <div class="footer__column">
                 <h3 data-i18n="footer_col1_title">Компания</h3>
                 <a href="#about" data-i18n="nav_about">О компании</a>
@@ -1407,6 +1418,7 @@
             </div>
 
 
+            <!-- 2-баған: Продукция (1–5) -->
             <div class="footer__column">
                 <h3 data-i18n="footer_col2_title">Продукция</h3>
                 <a href="ivomek.html">Ивомек</a>
@@ -1414,6 +1426,12 @@
                 <a href="ketozol.html">Кетозол</a>
                 <a href="levotetrin.html">Левотетрин</a>
                 <a href="fenazol.html">Феназол</a>
+            </div>
+
+
+            <!-- 3-баған: Продукция (6–9) -->
+            <div class="footer__column">
+                <h3 data-i18n="footer_col2_title">Продукция</h3>
                 <a href="glac.html">Глак</a>
                 <a href="oftalmovet.html">Офтальмовет</a>
                 <a href="tuberkulin.html">Туберкулин</a>
@@ -1421,6 +1439,7 @@
             </div>
 
 
+            <!-- 4-баған: Контакты -->
             <div class="footer__column">
                 <h3 data-i18n="footer_col3_title">Контакты</h3>
                 <a href="tel:+77012184040">+7 (701) 218-40-40</a>
@@ -1430,6 +1449,8 @@
                 </span>
             </div>
 
+
+            <!-- 5-баған: Соц.сети -->
             <div class="footer__column">
                 <h3 data-i18n="cont_social">Соц.сети</h3>
                 <a href="https://wa.me/77012184040" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -1459,7 +1480,6 @@
         </div>
 
     </footer>
-
 
 
     <!-- JavaScript -->

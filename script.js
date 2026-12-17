@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", async () => {
-
     const WHATSAPP_PHONE = "77012184040";
 
     // Аудармаларды бөлек JSON файлынан жүктеу
@@ -18,12 +17,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     const aboutModal = document.getElementById("aboutModal");
     const lightboxModal = document.getElementById("lightboxModal");
     const orderModal = document.getElementById("orderModal");
+    const mobileMenuButton = document.getElementById("mobileMenuButton");
+    const mobileMenu = document.getElementById("mobileMenu");
 
     function updateFooterYear(lang) {
         const currentYearElem = document.querySelector(".footer__bottom p");
         if (currentYearElem) {
             const year = new Date().getFullYear();
-            if (lang === 'kk') {
+            if (lang === "kk") {
                 currentYearElem.innerHTML = `© ${year} ЖШС ҒӨО «БиоВет». Барлық құқықтар қорғалған.`;
             } else {
                 currentYearElem.innerHTML = `© ${year} ТОО НПЦ «БиоВет». Все права защищены.`;
@@ -33,43 +34,43 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Тілді ауыстыру функциясы
     window.changeLanguage = function (lang) {
-        const elements = document.querySelectorAll('[data-i18n]');
+        const elements = document.querySelectorAll("[data-i18n]");
 
-        elements.forEach(element => {
-            const key = element.getAttribute('data-i18n');
+        elements.forEach((element) => {
+            const key = element.getAttribute("data-i18n");
             if (translations[lang] && translations[lang][key]) {
                 element.textContent = translations[lang][key];
             }
         });
 
         // placeholder мәтіндерін тілге сай ауыстыру
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
-            const key = element.getAttribute('data-i18n-placeholder');
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+            const key = element.getAttribute("data-i18n-placeholder");
             if (translations[lang] && translations[lang][key]) {
-                element.setAttribute('placeholder', translations[lang][key]);
+                element.setAttribute("placeholder", translations[lang][key]);
             }
         });
 
         // meta content атрибуттарын тілге сай ауыстыру
-        document.querySelectorAll('[data-i18n-content]').forEach(metaEl => {
-            const key = metaEl.getAttribute('data-i18n-content');
+        document.querySelectorAll("[data-i18n-content]").forEach((metaEl) => {
+            const key = metaEl.getAttribute("data-i18n-content");
             if (translations[lang] && translations[lang][key]) {
-                metaEl.setAttribute('content', translations[lang][key]);
+                metaEl.setAttribute("content", translations[lang][key]);
             }
         });
 
         // HTML тегінің lang атрибутын өзгерту (SEO үшін)
-        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute("lang", lang);
 
         // Батырмалардың белсенді күйін ауыстыру
-        document.querySelectorAll('.lang-switcher button').forEach(btn => {
-            btn.classList.remove('active');
+        document.querySelectorAll(".lang-switcher button").forEach((btn) => {
+            btn.classList.remove("active");
         });
         const activeBtn = document.getElementById(`btn-${lang}`);
-        if (activeBtn) activeBtn.classList.add('active');
+        if (activeBtn) activeBtn.classList.add("active");
 
         // Таңдалған тілді localStorage-қа сақтау
-        localStorage.setItem('selectedLang', lang);
+        localStorage.setItem("selectedLang", lang);
 
         // Жылды қайта жаңарту
         updateFooterYear(lang);
@@ -81,7 +82,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     // Бет жүктелген кезде сақталған тілді қолдану
-    const savedLang = localStorage.getItem('selectedLang') || 'kk';
+    const savedLang = localStorage.getItem("selectedLang") || "kk";
     changeLanguage(savedLang);
 
     /* =====================================================
@@ -89,7 +90,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     ===================================================== */
     window.selectProduct = function (productValue) {
         const checkboxes = document.querySelectorAll('input[name="products"]');
-        checkboxes.forEach(cb => {
+        checkboxes.forEach((cb) => {
             if (cb.value === productValue) {
                 cb.checked = true;
             }
@@ -97,21 +98,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     // Басқа беттен "Заказать" басып келгенде өнімді автоматты таңдау
-    const savedProduct = localStorage.getItem('selectedProduct');
+    const savedProduct = localStorage.getItem("selectedProduct");
     if (savedProduct) {
         const checkbox = document.querySelector(`input[name="products"][value="${savedProduct}"]`);
         if (checkbox) {
             checkbox.checked = true;
         }
-        localStorage.removeItem('selectedProduct');
+        localStorage.removeItem("selectedProduct");
     }
 
     /* =====================================================
        MOBILE MENU
     ===================================================== */
-    const mobileMenuButton = document.getElementById("mobileMenuButton");
-    const mobileMenu = document.getElementById("mobileMenu");
-
     if (mobileMenuButton && mobileMenu) {
         mobileMenuButton.addEventListener("click", () => {
             mobileMenu.classList.toggle("active");
@@ -161,29 +159,29 @@ document.addEventListener("DOMContentLoaded", async () => {
     /* =====================================================
        ABOUT MODAL (Компания туралы модальды терезе)
     ===================================================== */
-    const openAboutBtns = document.querySelectorAll('.js-open-about-modal');
-    const closeAboutBtn = document.getElementById('closeAboutModal');
-    const closeAboutOverlay = document.getElementById('closeAboutOverlay');
+    const openAboutBtns = document.querySelectorAll(".js-open-about-modal");
+    const closeAboutBtn = document.getElementById("closeAboutModal");
+    const closeAboutOverlay = document.getElementById("closeAboutOverlay");
 
     function closeAboutModal() {
         if (!aboutModal) return;
-        aboutModal.classList.remove('active');
-        aboutModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
+        aboutModal.classList.remove("active");
+        aboutModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
     }
 
     if (aboutModal && openAboutBtns.length > 0) {
         openAboutBtns.forEach((btn) => {
-            btn.addEventListener('click', (e) => {
+            btn.addEventListener("click", (e) => {
                 e.preventDefault();
-                aboutModal.classList.add('active');
-                aboutModal.setAttribute('aria-hidden', 'false');
-                document.body.style.overflow = 'hidden';
+                aboutModal.classList.add("active");
+                aboutModal.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
             });
         });
 
-        closeAboutBtn?.addEventListener('click', closeAboutModal);
-        closeAboutOverlay?.addEventListener('click', closeAboutModal);
+        closeAboutBtn?.addEventListener("click", closeAboutModal);
+        closeAboutOverlay?.addEventListener("click", closeAboutModal);
     }
 
     /* =====================================================
@@ -289,7 +287,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
 
         if (newsModalContactBtn) {
-            newsModalContactBtn.textContent = dict["news_modal_contact_btn"] || (lang === "kk" ? "Байланысу" : "Связаться");
+            newsModalContactBtn.textContent =
+                dict["news_modal_contact_btn"] || (lang === "kk" ? "Байланысу" : "Связаться");
         }
     }
 
@@ -369,6 +368,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     ===================================================== */
     const closeOrderBtn = document.getElementById("closeOrderModal");
     const closeOrderOverlay = document.getElementById("closeOrderOverlay");
+    const openOrderButtons = document.querySelectorAll("#openOrderModal, [data-open-order]");
 
     window.openOrderModal = function (productValue = "") {
         if (!orderModal) return;
@@ -402,13 +402,255 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
+    openOrderButtons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            window.openOrderModal("");
+        });
+    });
+
     closeOrderBtn?.addEventListener("click", closeOrderModal);
     closeOrderOverlay?.addEventListener("click", closeOrderModal);
 
-    // Escape басқанда ретімен жабу: лайтбокс -> тапсырыс модалкасы -> жаңалық модалкасы -> компания модалкасы -> мобильді мәзір
+    // =========================
+    // ФОТОГАЛЕРЕЯ КАРУСЕЛІ (ШЕКСІЗ ЦИКЛ + LIGHTBOX + SWIPE)
+    // =========================
+    const track = document.getElementById("carouselTrack");
+    const prevBtn = document.getElementById("carouselPrev");
+    const nextBtn = document.getElementById("carouselNext");
+    const dotsContainer = document.getElementById("carouselDots");
+    const carousel = document.getElementById("miniCarousel");
+    const galleryLightbox = document.getElementById("galleryLightbox");
+    const galleryLightboxImg = document.getElementById("lightboxImg");
+    const galleryLightboxClose = document.getElementById("lightboxClose");
+    const galleryLightboxPrev = document.getElementById("lightboxPrev");
+    const galleryLightboxNext = document.getElementById("lightboxNext");
+
+    let autoPlayTimer = null;
+
+    function startAutoPlay() {
+        if (!track || !carousel) return;
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = setInterval(() => {
+            if (typeof window.carouselNextStep === "function") {
+                window.carouselNextStep();
+            }
+        }, 10000);
+    }
+
+    function resetAutoPlay() {
+        clearInterval(autoPlayTimer);
+        startAutoPlay();
+    }
+
+    if (track && prevBtn && nextBtn && dotsContainer && carousel) {
+        const originalSlides = Array.from(track.querySelectorAll(".mini-carousel__slide"));
+        const totalSlides = originalSlides.length;
+
+        if (totalSlides > 0) {
+            const firstClone = originalSlides[0].cloneNode(true);
+            const lastClone = originalSlides[totalSlides - 1].cloneNode(true);
+
+            track.appendChild(firstClone);
+            track.insertBefore(lastClone, originalSlides[0]);
+
+            let currentIndex = 1;
+            let isTransitioning = false;
+
+            originalSlides.forEach((_, idx) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "mini-carousel__dot" + (idx === 0 ? " active" : "");
+                dot.setAttribute("aria-label", `Слайд ${idx + 1}`);
+                dot.addEventListener("click", () => {
+                    if (isTransitioning) return;
+                    currentIndex = idx + 1;
+                    moveToSlide();
+                    resetAutoPlay();
+                });
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = dotsContainer.querySelectorAll(".mini-carousel__dot");
+
+            track.style.transition = "none";
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+            function updateDots() {
+                let dotIndex = currentIndex - 1;
+                if (currentIndex === 0) dotIndex = totalSlides - 1;
+                if (currentIndex === totalSlides + 1) dotIndex = 0;
+
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle("active", idx === dotIndex);
+                });
+            }
+
+            function moveToSlide() {
+                isTransitioning = true;
+                track.style.transition = "transform 0.45s ease-in-out";
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                updateDots();
+            }
+
+            window.carouselNextStep = function () {
+                if (isTransitioning) return;
+                currentIndex++;
+                moveToSlide();
+            };
+
+            track.addEventListener("transitionend", () => {
+                isTransitioning = false;
+                if (currentIndex === totalSlides + 1) {
+                    track.style.transition = "none";
+                    currentIndex = 1;
+                    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                } else if (currentIndex === 0) {
+                    track.style.transition = "none";
+                    currentIndex = totalSlides;
+                    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                }
+            });
+
+            nextBtn.addEventListener("click", () => {
+                if (isTransitioning) return;
+                currentIndex++;
+                moveToSlide();
+                resetAutoPlay();
+            });
+
+            prevBtn.addEventListener("click", () => {
+                if (isTransitioning) return;
+                currentIndex--;
+                moveToSlide();
+                resetAutoPlay();
+            });
+
+            carousel.addEventListener("mouseenter", () => clearInterval(autoPlayTimer));
+            carousel.addEventListener("mouseleave", startAutoPlay);
+
+            startAutoPlay();
+
+            // Галерея Lightbox
+            if (galleryLightbox && galleryLightboxImg) {
+                const allImages = originalSlides.map((slide) => slide.querySelector("img"));
+                let lightboxIndex = 0;
+
+                function openGalleryLightbox(index) {
+                    lightboxIndex = (index + allImages.length) % allImages.length;
+                    const img = allImages[lightboxIndex];
+                    if (!img) return;
+                    galleryLightboxImg.src = img.src;
+                    galleryLightboxImg.alt = img.alt || "";
+                    galleryLightbox.classList.add("is-open");
+                    galleryLightbox.setAttribute("aria-hidden", "false");
+                    document.body.style.overflow = "hidden";
+                    clearInterval(autoPlayTimer);
+                }
+
+                window.closeGalleryLightbox = function () {
+                    galleryLightbox.classList.remove("is-open");
+                    galleryLightbox.setAttribute("aria-hidden", "true");
+                    document.body.style.overflow = "";
+                    startAutoPlay();
+                };
+
+                track.addEventListener("click", (e) => {
+                    const clickedImg = e.target.closest(".mini-carousel__slide img");
+                    if (!clickedImg) return;
+                    const src = clickedImg.getAttribute("src");
+                    const foundIndex = allImages.findIndex((img) => img && img.getAttribute("src") === src);
+                    if (foundIndex !== -1) {
+                        openGalleryLightbox(foundIndex);
+                    }
+                });
+
+                galleryLightboxClose?.addEventListener("click", window.closeGalleryLightbox);
+                galleryLightboxPrev?.addEventListener("click", () => openGalleryLightbox(lightboxIndex - 1));
+                galleryLightboxNext?.addEventListener("click", () => openGalleryLightbox(lightboxIndex + 1));
+
+                galleryLightbox.addEventListener("click", (e) => {
+                    if (e.target === galleryLightbox) window.closeGalleryLightbox();
+                });
+
+                let lbTouchStartX = 0;
+                galleryLightbox.addEventListener(
+                    "touchstart",
+                    (e) => {
+                        if (!galleryLightbox.classList.contains("is-open") || e.touches.length !== 1) return;
+                        lbTouchStartX = e.touches[0].clientX;
+                    },
+                    { passive: true }
+                );
+
+                galleryLightbox.addEventListener(
+                    "touchend",
+                    (e) => {
+                        if (!galleryLightbox.classList.contains("is-open") || e.changedTouches.length !== 1) return;
+                        const deltaX = e.changedTouches[0].clientX - lbTouchStartX;
+                        if (Math.abs(deltaX) > 45) {
+                            if (deltaX < 0) {
+                                openGalleryLightbox(lightboxIndex + 1);
+                            } else {
+                                openGalleryLightbox(lightboxIndex - 1);
+                            }
+                        }
+                    },
+                    { passive: true }
+                );
+            }
+
+            // Телефонмен сырғыту (Touch Swipe)
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let isSwiping = false;
+            const swipeThreshold = 45;
+
+            track.addEventListener(
+                "touchstart",
+                (e) => {
+                    if (isTransitioning || e.touches.length !== 1) return;
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                    isSwiping = true;
+                    clearInterval(autoPlayTimer);
+                },
+                { passive: true }
+            );
+
+            track.addEventListener(
+                "touchend",
+                (e) => {
+                    if (!isSwiping || e.changedTouches.length !== 1) return;
+                    isSwiping = false;
+
+                    const deltaX = e.changedTouches[0].clientX - touchStartX;
+                    const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+                    if (Math.abs(deltaX) > swipeThreshold && Math.abs(deltaX) > Math.abs(deltaY)) {
+                        if (deltaX < 0) {
+                            currentIndex++;
+                        } else {
+                            currentIndex--;
+                        }
+                        moveToSlide();
+                    }
+
+                    resetAutoPlay();
+                },
+                { passive: true }
+            );
+        }
+    }
+
+    // Escape басқанда ретімен жабу
     document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
 
+        if (galleryLightbox && galleryLightbox.classList.contains("is-open")) {
+            window.closeGalleryLightbox?.();
+            return;
+        }
         if (lightboxModal && lightboxModal.classList.contains("active")) {
             closeLightbox();
             return;
@@ -427,8 +669,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
         if (mobileMenu && mobileMenu.classList.contains("active")) {
             mobileMenu.classList.remove("active");
-            mobileMenuButton.textContent = "☰";
-            mobileMenuButton.setAttribute("aria-expanded", "false");
+            if (mobileMenuButton) {
+                mobileMenuButton.textContent = "☰";
+                mobileMenuButton.setAttribute("aria-expanded", "false");
+            }
         }
     });
 
@@ -467,7 +711,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             const selectedProducts = Array.from(
                 formEl.querySelectorAll('input[name="products"]:checked')
             ).map((cb) => {
-                const labelText = cb.closest("label")?.textContent?.trim();
+                const labelText = cb.closest("label")?.querySelector("span")?.textContent?.trim()
+                    || cb.closest("label")?.textContent?.trim();
                 return labelText || cb.value;
             });
 
@@ -484,17 +729,18 @@ document.addEventListener("DOMContentLoaded", async () => {
             const noMsgText = currentLang === "kk" ? "Жоқ" : "Нет";
             const productsStr = selectedProducts.length > 0 ? selectedProducts.join(", ") : noneText;
 
-            const text = currentLang === "kk"
-                ? `Сәлеметсіз бе! Сайттан жаңа өтінім (БиоВет):\n\n` +
-                `Аты-жөні: ${name}\n` +
-                `Телефон: ${phone}\n` +
-                `Таңдаған өнім(дер): ${productsStr}\n` +
-                `Хабарлама: ${message || noMsgText}`
-                : `Здравствуйте! Новая заявка с сайта (БиоВет):\n\n` +
-                `Имя: ${name}\n` +
-                `Телефон: ${phone}\n` +
-                `Выбранный продукт(ы): ${productsStr}\n` +
-                `Сообщение: ${message || noMsgText}`;
+            const text =
+                currentLang === "kk"
+                    ? `Сәлеметсіз бе! Сайттан жаңа өтінім (БиоВет):\n\n` +
+                      `Аты-жөні: ${name}\n` +
+                      `Телефон: ${phone}\n` +
+                      `Таңдаған өнім(дер): ${productsStr}\n` +
+                      `Хабарлама: ${message || noMsgText}`
+                    : `Здравствуйте! Новая заявка с сайта (БиоВет):\n\n` +
+                      `Имя: ${name}\n` +
+                      `Телефон: ${phone}\n` +
+                      `Выбранный продукт(ы): ${productsStr}\n` +
+                      `Сообщение: ${message || noMsgText}`;
 
             const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
             window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -523,227 +769,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         myt_loshadei: "3 000 ₸"
     };
 
-        document.querySelectorAll('[data-price]').forEach((el) => {
-            const productKey = el.getAttribute('data-price');
-            if (productPrices[productKey]) {
-                el.textContent = productPrices[productKey];
-            }
-        });
-    
-
+    document.querySelectorAll("[data-price]").forEach((el) => {
+        const productKey = el.getAttribute("data-price");
+        if (productPrices[productKey]) {
+            el.textContent = productPrices[productKey];
+        }
+    });
 });
-
-document.addEventListener('DOMContentLoaded', () => {
-    const track = document.getElementById('carouselTrack');
-    const prevBtn = document.getElementById('carouselPrev');
-    const nextBtn = document.getElementById('carouselNext');
-    const dotsContainer = document.getElementById('carouselDots');
-    const carousel = document.getElementById('miniCarousel');
-
-    if (!track || !prevBtn || !nextBtn || !dotsContainer) return;
-
-    const originalSlides = Array.from(track.querySelectorAll('.mini-carousel__slide'));
-    const totalSlides = originalSlides.length;
-
-    if (totalSlides === 0) return;
-
-    // Шексіз цикл үшін бірінші және соңғы слайдтың көшірмесін жасау
-    const firstClone = originalSlides[0].cloneNode(true);
-    const lastClone = originalSlides[totalSlides - 1].cloneNode(true);
-
-    track.appendChild(firstClone);
-    track.insertBefore(lastClone, originalSlides[0]);
-
-    let currentIndex = 1; // Клоннан кейінгі нақты 1-слайдтан бастаймыз
-    let isTransitioning = false;
-    let autoPlayTimer;
-
-    // Нүктелерді тек нақты слайдтар санына қарай жасау
-    originalSlides.forEach((_, idx) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'mini-carousel__dot' + (idx === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', `Слайд ${idx + 1}`);
-        dot.addEventListener('click', () => {
-            if (isTransitioning) return;
-            currentIndex = idx + 1;
-            moveToSlide();
-            resetAutoPlay();
-        });
-        dotsContainer.appendChild(dot);
-    });
-
-    const dots = dotsContainer.querySelectorAll('.mini-carousel__dot');
-
-    // Бастапқы қалыпқа келтіру (анимациясыз)
-    track.style.transition = 'none';
-    track.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-    function updateDots() {
-        let dotIndex = currentIndex - 1;
-        if (currentIndex === 0) dotIndex = totalSlides - 1;
-        if (currentIndex === totalSlides + 1) dotIndex = 0;
-
-        dots.forEach((dot, idx) => {
-            dot.classList.toggle('active', idx === dotIndex);
-        });
-    }
-
-    function moveToSlide() {
-        isTransitioning = true;
-        track.style.transition = 'transform 0.45s ease-in-out';
-        track.style.transform = `translateX(-${currentIndex * 100}%)`;
-        updateDots();
-    }
-
-    // Анимация біткенде клоннан нақты слайдқа білдірмей ауысу
-    track.addEventListener('transitionend', () => {
-        isTransitioning = false;
-        if (currentIndex === totalSlides + 1) {
-            track.style.transition = 'none';
-            currentIndex = 1;
-            track.style.transform = `translateX(-${currentIndex * 100}%)`;
-        } else if (currentIndex === 0) {
-            track.style.transition = 'none';
-            currentIndex = totalSlides;
-            track.style.transform = `translateX(-${currentIndex * 100}%)`;
-        }
-    });
-
-    nextBtn.addEventListener('click', () => {
-        if (isTransitioning) return;
-        currentIndex++;
-        moveToSlide();
-        resetAutoPlay();
-    });
-
-    prevBtn.addEventListener('click', () => {
-        if (isTransitioning) return;
-        currentIndex--;
-        moveToSlide();
-        resetAutoPlay();
-    });
-
-    function startAutoPlay() {
-        autoPlayTimer = setInterval(() => {
-            if (isTransitioning) return;
-            currentIndex++;
-            moveToSlide();
-        }, 10000); // 10 секунд сайын ауысады
-    }
-
-    function resetAutoPlay() {
-        clearInterval(autoPlayTimer);
-        startAutoPlay();
-    }
-
-    carousel.addEventListener('mouseenter', () => clearInterval(autoPlayTimer));
-    carousel.addEventListener('mouseleave', startAutoPlay);
-
-    startAutoPlay();
-
-    // =========================
-    // LIGHTBOX (суретті үлкейтіп ашу)
-    // =========================
-    const lightbox = document.getElementById('galleryLightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxClose = document.getElementById('lightboxClose');
-    const lightboxPrev = document.getElementById('lightboxPrev');
-    const lightboxNext = document.getElementById('lightboxNext');
-
-    if (lightbox && lightboxImg) {
-        const allImages = originalSlides.map((slide) => slide.querySelector('img'));
-        let lightboxIndex = 0;
-
-        function openLightbox(index) {
-            lightboxIndex = (index + allImages.length) % allImages.length;
-            const img = allImages[lightboxIndex];
-            if (!img) return;
-            lightboxImg.src = img.src;
-            lightboxImg.alt = img.alt || '';
-            lightbox.classList.add('is-open');
-            lightbox.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden'; // Артқы бет жылжымай тұруы үшін
-            clearInterval(autoPlayTimer);
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove('is-open');
-            lightbox.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-            startAutoPlay();
-        }
-
-        // Клондалған суреттерді қосқанда барлық слайдтарға click қосу
-        track.addEventListener('click', (e) => {
-            const clickedImg = e.target.closest('.mini-carousel__slide img');
-            if (!clickedImg) return;
-            const src = clickedImg.getAttribute('src');
-            const foundIndex = allImages.findIndex((img) => img && img.getAttribute('src') === src);
-            if (foundIndex !== -1) {
-                openLightbox(foundIndex);
-            }
-        });
-
-        lightboxClose?.addEventListener('click', closeLightbox);
-        lightboxPrev?.addEventListener('click', () => openLightbox(lightboxIndex - 1));
-        lightboxNext?.addEventListener('click', () => openLightbox(lightboxIndex + 1));
-
-        // Сыртқы қара фонды басқанда жабу
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
-        });
-
-        // Пернетақта арқылы басқару
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('is-open')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowRight') openLightbox(lightboxIndex + 1);
-            if (e.key === 'ArrowLeft') openLightbox(lightboxIndex - 1);
-        });
-    }
-    // =========================
-    // ТЕЛЕФОНМЕН СЫРҒЫТУ (TOUCH SWIPE)
-    // =========================
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let isSwiping = false;
-    const swipeThreshold = 45; // Сырғыту сезімталдығы (px)
-
-    track.addEventListener(
-        'touchstart',
-        (e) => {
-            if (isTransitioning || e.touches.length !== 1) return;
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-            isSwiping = true;
-            clearInterval(autoPlayTimer);
-        },
-        { passive: true }
-    );
-
-    track.addEventListener(
-        'touchend',
-        (e) => {
-            if (!isSwiping || e.changedTouches.length !== 1) return;
-            isSwiping = false;
-
-            const deltaX = e.changedTouches[0].clientX - touchStartX;
-            const deltaY = e.changedTouches[0].clientY - touchStartY;
-
-            // Тік скроллдан ажырату үшін көлденең қозғалыс басым болуы керек
-            if (Math.abs(deltaX) > swipeThreshold && Math.abs(deltaX) > Math.abs(deltaY)) {
-                if (deltaX < 0) {
-                    currentIndex++;
-                } else {
-                    currentIndex--;
-                }
-                moveToSlide();
-            }
-
-            resetAutoPlay();
-        },
-        { passive: true }
-    );
-});
-

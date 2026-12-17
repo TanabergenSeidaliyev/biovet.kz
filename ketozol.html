@@ -24,45 +24,75 @@
          HEADER 
     ========================== -->
     <header class="header">
+
         <div class="container header__inner">
+
             <!-- Logo -->
             <a href="index.html" class="logo">
                 <div class="logo__icon">
                     <img src="images/logo1.png" alt="логотип ТОО НПЦ БиоВет">
                 </div>
+
                 <div class="logo__text">
                     <strong data-i18n="meta_title">ТОО НПЦ «БиоВет»</strong>
                     <span data-i18n="logo_subtitle">Качество. Надёжность. Развитие.</span>
                 </div>
             </a>
 
+
             <!-- Desktop Navigation -->
             <nav class="navigation">
-                <a href="index.html#home" class="navigation__link" data-i18n="nav_home">Главная</a>
-                <a href="index.html#about" class="navigation__link" data-i18n="nav_about">О компании</a>
-                <a href="index.html#products" class="navigation__link active" data-i18n="nav_products">Продукция</a>
-                <a href="index.html#certificates" class="navigation__link" data-i18n="nav_certificates">Сертификаты</a>
-                <a href="index.html#news" class="navigation__link" data-i18n="nav_news">Новости</a>
-                <a href="index.html#contacts" class="navigation__link" data-i18n="nav_contacts">Контакты</a>
+
+                <a href="#home" class="navigation__link active" data-i18n="nav_home">
+                    Главная
+                </a>
+
+                <a href="#about" class="navigation__link" data-i18n="nav_about">
+                    О компании
+                </a>
+
+                <a href="#products" class="navigation__link" data-i18n="nav_products">
+                    Продукция
+                </a>
+
+                <!--<a href="#certificates" class="navigation__link" data-i18n="nav_certificates">
+                    Сертификаты
+                </a>-->
+
+                <a href="#news" class="navigation__link" data-i18n="nav_news">
+                    Новости
+                </a>
+
+                <a href="#contacts" class="navigation__link" data-i18n="nav_contacts">
+                    Контакты
+                </a>
+
             </nav>
 
+
             <!-- Lang Switcher & Header button -->
-            <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="header__controls">
                 <div class="lang-switcher">
-                    <button id="btn-kk" onclick="changeLanguage('kk')" class="active">KZ</button>
-                    <button id="btn-ru" onclick="changeLanguage('ru')">RU</button>
+                    <button type="button" id="btn-kk" onclick="changeLanguage('kk')" class="active">KZ</button>
+                    <button type="button" id="btn-ru" onclick="changeLanguage('ru')">RU</button>
                 </div>
 
-                <a href="index.html#contacts" class="header__button" data-i18n="header_btn">
+                <!-- Header ішіндегі батырма -->
+                <button type="button" class="button button--primary" id="openOrderModal" data-open-order
+                    onclick="if (typeof openOrderModal === 'function') openOrderModal();" data-i18n="header_btn">
                     Оставить заявку
-                </a>
+                </button>
+
             </div>
 
+
             <!-- Mobile menu button -->
-            <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню">
+            <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню">
                 ☰
             </button>
+
         </div>
+
     </header>
 
     <!-- =========================
@@ -419,10 +449,8 @@
                 <a href="https://wa.me/77012184040" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 <a href="https://www.instagram.com/biovet_kazakhstan" target="_blank"
                     rel="noopener noreferrer">Instagram</a>
-                <a href="https://www.tiktok.com/@biovetkz" target="_blank"
-                    rel="noopener noreferrer">TikTok</a>
-                <a href="https://youtube.com/@biovet.kazakhstan" target="_blank"
-                    rel="noopener noreferrer">YouTube</a>
+                <a href="https://www.tiktok.com/@biovetkz" target="_blank" rel="noopener noreferrer">TikTok</a>
+                <a href="https://youtube.com/@biovet.kazakhstan" target="_blank" rel="noopener noreferrer">YouTube</a>
             </div>
 
         </div>

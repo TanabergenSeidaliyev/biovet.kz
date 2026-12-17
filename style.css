@@ -150,6 +150,7 @@ select {
     min-height: 52px;
     padding: 0 28px;
 
+    border: none;
     border-radius: 30px;
 
     font-size: 15px;
@@ -162,6 +163,11 @@ select {
         color var(--transition),
         border-color var(--transition),
         transform var(--transition);
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
 .button:hover {
@@ -228,6 +234,16 @@ select {
     display: flex;
     align-items: center;
     gap: 15px;
+}
+
+.header__controls .button {
+    min-height: 44px;
+    padding: 0 22px;
+    font-size: 14px;
+}
+
+.header__controls .button:hover {
+    transform: translateY(-1px);
 }
 
 
@@ -333,16 +349,126 @@ select {
     color: var(--white);
     background: var(--primary);
 
+    border: none;
     border-radius: 25px;
 
     font-size: 14px;
     font-weight: 700;
 
+    cursor: pointer;
     transition: var(--transition);
 }
 
 .header__button:hover {
     background: var(--primary-dark);
+}
+
+.inquiry-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 10000;
+}
+
+.inquiry-modal.is-open {
+    display: flex;
+}
+
+.inquiry-modal__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.inquiry-modal__close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.inquiry-modal__close:hover {
+    background: #e2e8f0;
+}
+
+.inquiry-modal__title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: #0f172a;
+}
+
+.inquiry-modal__subtitle {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.inquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.inquiry-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.inquiry-form__field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.inquiry-form__field input,
+.inquiry-form__field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #0f172a;
+}
+
+.inquiry-form__field input:focus,
+.inquiry-form__field textarea:focus {
+    outline: none;
+    border-color: #0f766e;
+}
+
+.inquiry-form__submit {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.inquiry-modal__success {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: #0f172a;
 }
 
 
@@ -389,16 +515,21 @@ select {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
-.mobile-menu a {
+.mobile-menu a,
+.mobile-menu .mobile-menu__button {
     display: block;
+    width: 100%;
 
     padding: 13px 5px;
 
     color: var(--dark);
 
+    border: none;
     border-bottom: 1px solid var(--border);
 
+    background: transparent;
     font-size: 15px;
+    cursor: pointer;
 }
 
 .mobile-menu__button {
@@ -407,9 +538,11 @@ select {
     text-align: center;
 
     color: var(--white) !important;
-    background: var(--primary);
+    background: var(--primary) !important;
 
+    border-bottom: none !important;
     border-radius: 25px;
+    font-weight: 700;
 }
 
 .mobile-menu.active {
@@ -532,7 +665,7 @@ select {
 }
 
 /* =========================================================
-   coroucel
+   CAROUSEL
 ========================================================= */
 
 .mini-carousel {
@@ -547,11 +680,13 @@ select {
 .mini-carousel__track {
     display: flex;
     transition: transform 0.45s ease-in-out;
+    touch-action: pan-y;
+    user-select: none;
 }
 
 .mini-carousel__slide {
     min-width: 100%;
-    height: 420px; /* Биіктігін өз қалауыңша реттеуге болады */
+    height: 420px;
 }
 
 .mini-carousel__slide img {
@@ -559,6 +694,7 @@ select {
     height: 100%;
     object-fit: cover;
     display: block;
+    cursor: zoom-in;
 }
 
 .mini-carousel__btn {
@@ -623,11 +759,6 @@ select {
     }
 }
 
-/* Суретті басуға болатынын көрсету */
-.mini-carousel__slide img {
-    cursor: zoom-in;
-}
-
 /* Lightbox терезесі */
 .lightbox {
     position: fixed;
@@ -650,14 +781,6 @@ select {
     border-radius: 10px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     object-fit: contain;
-}
-
-.mini-carousel__track {
-    touch-action: pan-y;
-    user-select: none;
-}
-
-.lightbox__img {
     touch-action: none;
     user-select: none;
 }
@@ -942,6 +1065,7 @@ select {
     color: var(--white);
     transition: background-color 0.2s ease, transform 0.1s ease;
     border: none;
+    outline: none;
     cursor: pointer;
 }
 
@@ -1103,6 +1227,8 @@ select {
 .product-single__btn-order {
     background-color: var(--success);
     color: var(--white);
+    border: none;
+    outline: none;
 }
 
 .product-single__btn-order:hover {
@@ -1273,12 +1399,6 @@ select {
     color: var(--dark);
 
     font-size: 19px;
-}
-
-.product-card__btn,
-.product-single__btn-order {
-    border: none;
-    outline: none;
 }
 
 .product-card__btn:focus-visible,
@@ -2309,7 +2429,18 @@ select {
     }
 
     .header__inner {
-        gap: 10px;
+        gap: 8px;
+    }
+
+    .header__controls {
+        gap: 8px;
+    }
+
+    .header__controls .button {
+        min-height: 36px;
+        padding: 0 12px;
+        font-size: 12px;
+        gap: 6px;
     }
 
     .navigation,
@@ -2328,15 +2459,19 @@ select {
 
     /* Logo */
 
+    .logo {
+        gap: 8px;
+    }
+
     .logo__icon {
-        width: 48px;
-        height: 48px;
+        width: 44px;
+        height: 44px;
 
         font-size: 21px;
     }
 
     .logo__text strong {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .logo__text span {
@@ -2569,6 +2704,17 @@ select {
         padding: 0 20px;
 
         font-size: 14px;
+    }
+
+    .header__controls .button {
+        min-height: 34px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .lang-switcher button {
+        padding: 4px 8px;
+        font-size: 12px;
     }
 
     .section-header h2 {
